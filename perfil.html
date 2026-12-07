@@ -1,158 +1,165 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/perfil.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <title>Configurações - GymTrack</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymTrack — Configurações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/perfil.css">
 </head>
 <body>
-    <div class="container-aplicacao">
-        <aside class="barra-lateral">
-            <div class="topo-barra-lateral">
-                <div class="marca">
-                    <div class="caixa-logo">
-                        <img src="img/Group.svg" alt="GymTrack Logo">
-                    </div>
-                    <span>GymTrack</span>
-                </div>
+  <div class="app-container">
+    <header class="top-header">
+      <h1>Configurações</h1>
+    </header>
 
-                <nav class="menu-navegacao" aria-label="Menu principal">
-                    <a href="home.html" class="item-navegacao">Início</a>
-                    <a href="treinos.html" class="item-navegacao">Treinos</a>
-                    <a href="perfil.html" class="item-navegacao ativo" aria-current="page">Perfil</a>
-                </nav>
+    <main class="main-content">
+      <section class="bloco-usuario" aria-labelledby="nome-perfil">
+        <div class="avatar-usuario" role="img" aria-label="Avatar do usuário">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </div>
+
+        <h2 id="nome-perfil">André Luis Vasconcelos</h2>
+        <p class="email-perfil" id="email-perfil-display">andre@gmail.com</p>
+
+        <div class="pilulas-status">
+          <span class="pilula-info" id="pilula-meta">Meta: 90 KG</span>
+          <span class="pilula-info">Frequência: 5x/semana</span>
+        </div>
+
+        <div class="caixa-nivel">
+          <h3>Nível</h3>
+          <p id="texto-nivel-atual">Intermediário</p>
+
+          <dl class="lista-definicao-perfil">
+            <dt>Peso atual:</dt>
+            <dd>77,4 KG</dd>
+            <dt>Foco principal:</dt>
+            <dd id="texto-objetivo-atual">Hipertrofia</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="bloco-formulario" aria-labelledby="titulo-form-perfil">
+        <h2 id="titulo-form-perfil" class="subtitulo-secao">Editar dados e metas</h2>
+
+        <div id="banner-sucesso" class="banner-sucesso oculto" role="status">
+          Dados atualizados com sucesso!
+        </div>
+
+        <form action="perfil.html" method="post" id="form-perfil" class="form-perfil" novalidate>
+          <fieldset class="grupo-fieldset">
+            <legend>Informações Pessoais</legend>
+
+            <div class="campo-grupo">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" name="nome" value="André Luis Vasconcelos" minlength="3" required>
+              <span class="msg-erro" id="erro-nome"></span>
             </div>
 
-            <div class="rodape-barra-lateral">
-                <a href="index.html" class="item-navegacao sair">Sair</a>
+            <div class="campo-grupo">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" value="andre@gmail.com" required>
+              <span class="msg-erro" id="erro-email"></span>
             </div>
-        </aside>
 
-        <main class="conteudo-principal">
-            <header class="cabecalho-perfil">
-                <h1>Configurações</h1>
-            </header>
-
-            <div class="grid-desktop-perfil">
-                <section class="coluna-perfil-visual" aria-labelledby="nome-perfil">
-                    <div class="cabecalho-usuario">
-                        <div class="avatar-usuario" role="img" aria-label="Avatar do perfil de André Luis Vasconcelos">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 id="nome-perfil">André Luis Vasconcelos</h2>
-                            <p class="email-perfil" id="email-perfil-display">andre@gmail.com</p>
-                        </div>
-                    </div>
-
-                    <div class="pilulas-status">
-                        <span class="pilula-info" id="pilula-meta">Meta: 90 KG</span>
-                        <span class="pilula-info">Frequência: 5x/semana</span>
-                    </div>
-
-                    <div class="caixa-nivel">
-                        <h3>Nível</h3>
-                        <p id="texto-nivel-atual">Intermediário</p>
-
-                        <dl class="lista-definicao-perfil">
-                            <dt>Peso atual:</dt>
-                            <dd>77,6 KG</dd>
-                            <dt>Foco principal:</dt>
-                            <dd id="texto-objetivo-atual">Hipertrofia</dd>
-                        </dl>
-                    </div>
-
-                    <div class="botoes-conta">
-                        <button type="button" class="btn-excluir-conta" id="btn-excluir-conta">Excluir conta</button>
-                        <a href="login.html" class="btn-sair-conta" id="btn-sair-conta">
-                            <span>Sair</span>
-                            <span class="icone-sair" aria-hidden="true">↪</span>
-                        </a>
-                    </div>
-                </section>
-
-                <section class="coluna-editar-dados" aria-labelledby="titulo-form-perfil">
-                    <h2 id="titulo-form-perfil">Atualizar Dados e Metas</h2>
-
-                    <div id="banner-sucesso" class="banner-sucesso oculto" role="status">
-                        Dados atualizados com sucesso!
-                    </div>
-
-                    <form action="perfil.html" method="post" id="form-perfil" class="form-completo" novalidate>
-                        <fieldset class="grupo-fieldset">
-                            <legend>Informações Pessoais</legend>
-                            <div class="grid-campos">
-                                <div class="campo-grupo">
-                                    <label for="nome">Nome completo *</label>
-                                    <input type="text" id="nome" name="nome" value="André Luis Vasconcelos" placeholder="Seu nome completo" minlength="3" required>
-                                    <span class="msg-erro" id="erro-nome"></span>
-                                </div>
-
-                                <div class="campo-grupo">
-                                    <label for="email">E-mail *</label>
-                                    <input type="email" id="email" name="email" value="andre@gmail.com" placeholder="seuemail@dominio.com" required>
-                                    <span class="msg-erro" id="erro-email"></span>
-                                </div>
-
-                                <div class="campo-grupo">
-                                    <label for="newPassword">Nova senha (opcional)</label>
-                                    <input type="password" id="newPassword" name="newPassword" placeholder="Deixe vazio para manter" minlength="6">
-                                    <span class="msg-erro" id="erro-senha"></span>
-                                </div>
-
-                                <div class="campo-grupo">
-                                    <label for="confirmPassword">Confirmar nova senha</label>
-                                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repita apenas se alterar" minlength="6">
-                                    <span class="msg-erro" id="erro-confirmar-senha"></span>
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <fieldset class="grupo-fieldset">
-                            <legend>Preferências de Treino</legend>
-                            <div class="grid-campos">
-                                <div class="campo-grupo">
-                                    <label for="metaPeso">Meta de peso (KG) *</label>
-                                    <input type="number" id="metaPeso" name="metaPeso" value="90" min="30" max="250" placeholder="Ex.: 90" required>
-                                    <span class="msg-erro" id="erro-peso"></span>
-                                </div>
-
-                                <div class="campo-grupo">
-                                    <label for="objetivo">Objetivo principal *</label>
-                                    <select id="objetivo" name="objetivo" required>
-                                        <option value="Hipertrofia" selected>Hipertrofia</option>
-                                        <option value="Ganho de Força">Ganho de Força</option>
-                                        <option value="Resistência Muscular">Resistência Muscular</option>
-                                    </select>
-                                </div>
-
-                                <div class="campo-grupo largura-total">
-                                    <span class="label-grupo-radio">Nível de experiência *</span>
-                                    <div class="opcoes-radio">
-                                        <label for="niv-ini"><input type="radio" id="niv-ini" name="nivel" value="Iniciante"> Iniciante</label>
-                                        <label for="niv-int"><input type="radio" id="niv-int" name="nivel" value="Intermediário" checked> Intermediário</label>
-                                        <label for="niv-ava"><input type="radio" id="niv-ava" name="nivel" value="Avançado"> Avançado</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <div class="acoes-formulario">
-                            <button type="submit" class="btn-salvar-perfil">Salvar Alterações</button>
-                            <button type="reset" class="btn-limpar-perfil" id="btn-limpar-perfil">Limpar</button>
-                        </div>
-                    </form>
-                </section>
+            <div class="campo-grupo">
+              <label for="newPassword">Nova senha (opcional)</label>
+              <input type="password" id="newPassword" name="newPassword" placeholder="Deixe vazio para manter" minlength="6">
+              <span class="msg-erro" id="erro-senha"></span>
             </div>
-        </main>
-    </div>
 
-    <script type="module" src="js/perfil.js"></script>
+            <div class="campo-grupo">
+              <label for="confirmPassword">Confirmar nova senha</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repita apenas se alterar" minlength="6">
+              <span class="msg-erro" id="erro-confirmar-senha"></span>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo-fieldset">
+            <legend>Preferências de Treino</legend>
+
+            <div class="campo-grupo">
+              <label for="metaPeso">Meta de peso (KG) *</label>
+              <input type="number" id="metaPeso" name="metaPeso" value="90" min="30" max="250" required>
+              <span class="msg-erro" id="erro-peso"></span>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="objetivo">Objetivo principal *</label>
+              <select id="objetivo" name="objetivo" required>
+                <option value="Hipertrofia" selected>Hipertrofia</option>
+                <option value="Ganho de Força">Ganho de Força</option>
+                <option value="Resistência Muscular">Resistência Muscular</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <span class="label-grupo-radio">Nível de experiência *</span>
+              <div class="opcoes-radio">
+                <label for="niv-ini"><input type="radio" id="niv-ini" name="nivel" value="Iniciante"> Iniciante</label>
+                <label for="niv-int"><input type="radio" id="niv-int" name="nivel" value="Intermediário" checked> Intermediário</label>
+                <label for="niv-ava"><input type="radio" id="niv-ava" name="nivel" value="Avançado"> Avançado</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="acoes-formulario">
+            <button type="submit" class="btn-salvar-perfil">Salvar alterações</button>
+            <button type="reset" class="btn-limpar-perfil" id="btn-limpar-perfil">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="botoes-conta">
+        <button type="button" class="btn-excluir-conta" id="btn-excluir-conta">Excluir conta</button>
+        <a href="login.html" class="btn-sair-conta" id="btn-sair-conta">
+          <span>Sair</span>
+          <span class="icone-sair" aria-hidden="true">↪</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="bottom-footer">
+      <nav aria-label="Navegação principal do sistema">
+        <ul class="nav-list">
+          <li>
+            <a href="home.html" class="nav-item" aria-label="Início">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="treinos.html" class="nav-item" aria-label="Meus Treinos">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="evolucao.html" class="nav-item" aria-label="Gráficos e Evolução">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="perfil.html" class="nav-item" aria-current="page" aria-label="Configurações Gerais">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <script type="module" src="js/perfil.js"></script>
 </body>
 </html>

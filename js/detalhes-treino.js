@@ -59,14 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Carrega o dia vindo da URL (?dia=seg, ?dia=ter, etc.)
     const params = new URLSearchParams(window.location.search);
     const diaUrl = params.get("dia");
     if (diaUrl && fichasPorDia[diaUrl]) {
         carregarFichaDia(diaUrl);
     }
 
-    // Dropdown abre/fecha por classe e fecha ao clicar fora
     if (btnDropdown && menuDias) {
         btnDropdown.addEventListener("click", (event) => {
             event.stopPropagation();
@@ -96,7 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Botão Editar dispara animação CSS via classList
     const btnEditar = document.getElementById("btn-editar-ficha");
     if (btnEditar && cardFicha) {
         btnEditar.addEventListener("click", () => {
@@ -106,7 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Botão Excluir com confirm()
     const btnExcluirFicha = document.getElementById("btn-excluir-ficha");
     if (btnExcluirFicha && cardFicha) {
         btnExcluirFicha.addEventListener("click", () => {

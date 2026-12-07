@@ -21,7 +21,6 @@ const btnSairConta = document.getElementById("btn-sair-conta");
 
 let usuarioAtual = null;
 
-// Carrega os dados do usuário logado diretamente do Realtime Database
 onAuthStateChanged(auth, async (usuario) => {
     if (!usuario) return;
     usuarioAtual = usuario;
@@ -37,14 +36,12 @@ onAuthStateChanged(auth, async (usuario) => {
             const objetivo = dados.objetivo || "Hipertrofia";
             const nivel = dados.nivel || "Intermediário";
 
-            // Atualiza os textos do cartão à esquerda
             document.getElementById("nome-perfil").textContent = nome;
             document.getElementById("email-perfil-display").textContent = email;
             document.getElementById("pilula-meta").textContent = `Meta: ${metaPeso} KG`;
             document.getElementById("texto-nivel-atual").textContent = nivel;
             document.getElementById("texto-objetivo-atual").textContent = objetivo;
 
-            // Preenche os inputs do formulário à direita
             document.getElementById("nome").value = nome;
             document.getElementById("email").value = email;
             document.getElementById("metaPeso").value = metaPeso;
@@ -58,7 +55,6 @@ onAuthStateChanged(auth, async (usuario) => {
     }
 });
 
-// Confirmação antes de limpar o formulário
 if (btnLimparPerfil) {
     btnLimparPerfil.addEventListener("click", (event) => {
         if (!confirm("Deseja limpar todos os campos do formulário?")) {
@@ -69,7 +65,6 @@ if (btnLimparPerfil) {
     });
 }
 
-// Envio e validação do formulário + gravação no Realtime Database
 if (formPerfil) {
     formPerfil.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -95,7 +90,6 @@ if (formPerfil) {
             valido = false;
         }
 
-        // Senha opcional: só valida se o usuário preencher algo
         const novaSenha = senhaInput.value.trim();
         const confirmarSenha = confirmarSenhaInput.value.trim();
         if (novaSenha.length > 0 || confirmarSenha.length > 0) {
@@ -115,8 +109,6 @@ if (formPerfil) {
         }
 
         if (!valido) return;
-
-        // Campos alinhados com o padrão do cadastro.js (nome, email, metaPeso, objetivo, nivel)
         const dadosAtualizados = {
             nome: nomeInput.value.trim(),
             email: emailInput.value.trim(),
@@ -135,7 +127,6 @@ if (formPerfil) {
                 }
             }
 
-            // Atualiza a interface imediatamente
             document.getElementById("nome-perfil").textContent = dadosAtualizados.nome;
             document.getElementById("email-perfil-display").textContent = dadosAtualizados.email;
             document.getElementById("pilula-meta").textContent = `Meta: ${dadosAtualizados.metaPeso} KG`;
@@ -155,7 +146,6 @@ if (formPerfil) {
     });
 }
 
-// Excluir conta
 if (btnExcluirConta) {
     btnExcluirConta.addEventListener("click", async () => {
         if (!confirm("Tem certeza que deseja excluir permanentemente sua conta?")) return;
@@ -173,7 +163,6 @@ if (btnExcluirConta) {
     });
 }
 
-// Sair da conta
 if (btnSairConta) {
     btnSairConta.addEventListener("click", async (event) => {
         event.preventDefault();

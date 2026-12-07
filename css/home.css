@@ -1,5 +1,4 @@
 :root {
-  /* Sua paleta base */
   --verde: #1FEA33;
   --verde-secundario: #588157;
   --fundo-principal: #040404;
@@ -17,7 +16,6 @@
   --transicao: 0.25s ease;
 }
 
-/* Classe pronta para quando você criar o botão de alternar para Modo Claro */
 body.light-mode {
   --fundo-principal: #FBFEF9;
   --fundo-login: #F0F4EF;
@@ -60,7 +58,6 @@ body {
   }
 }
 
-/* Header */
 .top-header {
   display: flex;
   justify-content: space-between;

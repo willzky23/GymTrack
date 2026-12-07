@@ -9,7 +9,6 @@ import {
 const USER_ID = "usuario_padrao";
 const containerTreinos = document.getElementById("lista-treinos-container");
 
-// Modal Detalhes & Cronômetro
 const modalDetalhes = document.getElementById("modal-detalhes-treino");
 const detalhesTitulo = document.getElementById("detalhes-titulo");
 const detalhesDia = document.getElementById("detalhes-dia");
@@ -20,7 +19,6 @@ const cronometroDisplay = document.getElementById("cronometro-display");
 const btnCronometroToggle = document.getElementById("btn-cronometro-toggle");
 const btnCronometroReset = document.getElementById("btn-cronometro-reset");
 
-// Modal Cadastro
 const modalCadastro = document.getElementById("modal-cadastrar-treino");
 const btnAbrirCadastro = document.getElementById("btn-abrir-cadastro-treino");
 const btnFecharCadastro = document.getElementById("btn-fechar-cadastro");
@@ -35,7 +33,6 @@ let treinosCarregados = [];
 let segundosCronometro = 0;
 let intervaloCronometro = null;
 
-// Formata segundos em MM:SS
 function formatarTempo(totalSegundos) {
   const minutos = String(Math.floor(totalSegundos / 60)).padStart(2, "0");
   const segundos = String(totalSegundos % 60).padStart(2, "0");
@@ -46,7 +43,6 @@ function atualizarDisplayCronometro() {
   cronometroDisplay.textContent = formatarTempo(segundosCronometro);
 }
 
-// Controles do cronômetro
 btnCronometroToggle.addEventListener("click", () => {
   if (intervaloCronometro) {
     clearInterval(intervaloCronometro);
@@ -69,7 +65,7 @@ btnCronometroReset.addEventListener("click", () => {
   btnCronometroToggle.textContent = "Iniciar";
 });
 
-// Abre modal de detalhes de um treino
+
 function abrirModalDetalhes(treino) {
   detalhesTitulo.textContent = treino.titulo;
   detalhesDia.textContent = treino.diaSemana;
@@ -94,7 +90,7 @@ function fecharModalDetalhes() {
 
 btnFecharDetalhes.addEventListener("click", fecharModalDetalhes);
 
-// Renderiza os cards de treino na tela
+
 function renderizarTreinos(listaTreinos) {
   containerTreinos.innerHTML = "";
 
@@ -134,7 +130,6 @@ function renderizarTreinos(listaTreinos) {
   });
 }
 
-// Busca os treinos do Firestore
 async function carregarTreinosFirebase() {
   try {
     const treinosRef = collection(db, "usuarios", USER_ID, "treinos");
@@ -157,7 +152,6 @@ async function carregarTreinosFirebase() {
       });
       renderizarTreinos(treinosCarregados);
     } else {
-      // Captura os exemplos estáticos caso o Firebase ainda não tenha documentos
       treinosCarregados = Array.from(containerTreinos.querySelectorAll(".treino-card")).map(
         (card, idx) => {
           const secao = card.closest("section");
@@ -176,7 +170,6 @@ async function carregarTreinosFirebase() {
   }
 }
 
-// Modal de cadastrar treino
 btnAbrirCadastro.addEventListener("click", () => {
   erroCadastro.textContent = "";
   sucessoCadastro.textContent = "";
@@ -232,7 +225,6 @@ formCadastro.addEventListener("submit", async (event) => {
   }
 });
 
-// Se veio da Home clicando em "Iniciar treino", já abre o cronômetro direto
 if (window.location.hash === "#cronometro" && treinosCarregados.length > 0) {
   carregarTreinosFirebase().then(() => {
     if (treinosCarregados[0]) abrirModalDetalhes(treinosCarregados[0]);
