@@ -7,17 +7,33 @@
 
 :root {
     --verde: #1FEA33;
-    --azul: #152529;
-    --branco: #FBFEF9;
-    --preto: #040404;
+    --verde-secundario: #588157;
+    --fundo-principal: #FBFEF9;
+    --fundo-login: #F0F4EF;
+    --texto-principal: #040404;
+    --texto-nav: #040404;
     --cinza-escuro: #393F41;
-    --cinza-claro:  #A5A5A5;
+    --cinza-claro: #E2E6E1;
+}
+
+body.escuro {
+    --fundo-principal: #040404;
+    --fundo-login: #040404;
+    --texto-principal: #FBFEF9;
+    --texto-nav: #FBFEF9;
+    --cinza-claro: #A5A5A5;
 }
 
 body {
-    background-color: var(--preto);
+    background-color: var(--fundo-principal);
+    color: var(--texto-principal);
     height: 100vh;
     display: flex;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main{
+    margin: 0 auto;
 }
 
 .conteudo {
@@ -35,7 +51,7 @@ body {
 
 
 #divisao {
-    background-color: var(--verde);
+    background-color: var(--verde-secundario);
     color: var(--preto);
     text-align: center;
 }
@@ -68,7 +84,7 @@ body {
 }
 
 .form-container h2 {
-    color: var(--verde);
+    color: var(--verde-secundario);
     font-size: 2.5rem;
     font-weight: 600;
     text-align: center;
@@ -98,6 +114,15 @@ input[type="password"] {
     font-size: 1rem;
     color: var(--preto);
     width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--texto-nav, #FBFEF9);
+    font-size: 1.8rem;
+    cursor: pointer;
 }
 
 .cadastro-text {
@@ -140,4 +165,172 @@ input[type="password"] {
 
 .botao-lg:hover {
     opacity: 0.9;
+}
+
+header{
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav button{
+    background-color: var(--cinza-claro);
+    display: inline-block;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.7rem 1.3rem;
+    border-radius: 0.5rem;
+    display: flex;
+    margin-left: 90%;
+    margin-top: 2%;
+}
+
+nav a {
+    display: none;
+    color: var(--branco);
+    text-decoration: none;
+    font-size: var(--font-size-navbar);
+}
+
+@media (max-width: 900px) {
+    body {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    .conteudo {
+        min-height: 100vh;
+        height: auto;
+        flex-direction: column;
+    }
+
+    .cabecalho {
+        position: relative;
+        padding: 15px;
+    }
+
+    .navegacao {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .secao {
+        flex: none;
+        width: 100%;
+    }
+
+    #divisao {
+        min-height: 250px;
+        padding: 25px 15px;
+    }
+
+    .esquerda-container .logo {
+        width: 130px;
+        margin-bottom: 12px;
+    }
+
+    .esquerda-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .esquerda-container p {
+        font-size: 1rem;
+    }
+
+    #login {
+        min-height: 400px;
+        padding: 30px 15px;
+    }
+
+    .form-container {
+        max-width: 450px;
+    }
+
+    .form-container h2 {
+        font-size: 2rem;
+        margin-bottom: 25px;
+    }
+
+    .botao-lg {
+        width: 100%;
+    }
+
+    .botao-limpar {
+        width: 100%;
+    }
+}
+
+@media (min-width: 581px) and (max-width: 900px){
+    nav button {
+        margin-left: 80%;
+    }
+
+}
+
+@media (max-width: 580px) {
+
+    .navegacao {
+        gap: 12px;
+    }
+
+    .navegacao a {
+        font-size: 0.8rem;
+    }
+
+    .esquerda-container h1 {
+        font-size: 1.3rem;
+    }
+
+    #divisao{
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex; 
+        justify-content: end;
+        margin-left: 70%;
+        margin-top: 5%;
+    }
+
+    nav ul {
+        display: none; 
+        flex-direction: column;
+        gap: 1.2rem;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        width: 220px;
+        padding: 20px;
+        border-radius: 12px;
+        background-color: var(--verde-secundario);
+    }
+
+    nav ul.ativo {
+        display: flex;
+    }
+
+    body{
+        margin-top: 10%;
+    }
+
+    nav a{
+        display: block;
+    }
+
+    .menu-toggle{
+        margin-left: 85%;
+    }
+
+    nav button{
+        margin-left: -5%;
+    }
 }
