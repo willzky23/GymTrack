@@ -1,13 +1,17 @@
 :root {
-  /* Paleta de Cores Oficial do GymTrack */
-    --verde-principal: #1FEA33;  /* Cor de destaque, botões, ícones ativos e bordas */
-    --verde-secundario: #588157;     /* Fundo principal da aplicação (Dark background) */
-    --cinza-escuro: #393F41;      /* Fundo de cards, campos e elementos secundários */
-    --cinza_claro: #A5A5A5;            /* Cor para textos secundários / detalhes (conforme definido) */
-    --branco: #FBFEF9;           /* Cor principal de texto e destaques claros */
-    --preto: #040404; 
+    --verde: #1FEA33;
+    --verde-principal: #1FEA33;
+    --verde-secundario: #588157;
+    --fundo-principal: #FBFEF9;
+    --fundo-login: #F0F4EF;
+    --texto-principal: #040404;
+    --texto-nav: #040404;
+    --preto: #040404;
+    --branco: #FBFEF9;
+    --cinza-escuro: #393F41;
+    --cinza-claro: #E2E6E1;
 
-  /* Tipografia */
+    /* Tipografia */
     --font-main: 'Poppins', sans-serif;
     --font-size-pequena: 14px;
     --font-size-base: 16px;
@@ -17,7 +21,14 @@
     --font-size-titulos: 80px;
 }
 
-/* Reset básico e estilos gerais */
+body.escuro {
+    --fundo-principal: #040404;
+    --fundo-login: #111412;
+    --texto-principal: #FBFEF9;
+    --texto-nav: #FBFEF9;
+    --cinza-claro: #393F41;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -29,78 +40,117 @@ html {
 }
 
 body {
-    height: 180vh;
-    background-color: var(--preto);
-    color: var(--branco);
+    background-color: var(--fundo-principal);
+    color: var(--texto-principal);
+    font-size: var(--font-size-base);
     font-family: var(--font-main);
     line-height: 1.6;
-    font-size: var(--font-size-base);
     overflow-x: hidden;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-head{
-    position: relative;
-    top: -15px;
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    background-color: var(--fundo-principal);
+    transition: background-color 0.25s ease;
 }
 
-nav{
-    position: relative;
-    top: -85px;
-    left: 400px;
+#logogymtrack {
+    width: 130px;
+    display: block;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 8rem;
+    align-items: center;
+    gap: 3.5rem;
 }
 
 nav a {
-    color: var(--branco);
+    color: var(--texto-nav);
     text-decoration: none;
     font-size: var(--font-size-navbar);
+    font-weight: 500;
+    transition: color 0.2s ease;
 }
 
-nav a[aria-current="page"] {
+nav a[aria-current="page"], nav a:hover {
     color: var(--verde-principal);
 }
 
-nav a:hover {
-    color: var(--verde-principal);
-}
-
-#botao_login{
+nav button,
+.btn-tema {
+    background-color: var(--cinza-claro);
+    color: var(--texto-principal);
+    padding: 6px 14px;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--font-size-pequena);
     font-weight: 600;
-    font-style: normal;
+    border-radius: 0.5rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    position: relative;
-    top: -130px;
-    left: 1200px;
-    width: 250px;
-    height: 60px;
+    gap: 6px;
+}
 
-    background-color: var(--preto);
-    border: 2px solid var(--verde-secundario);
-    border-radius: 40px;
-
-    color: white;
-    text-decoration: none;
-    font-size: var(--font-size-base);
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--texto-nav);
+    font-size: 1.8rem;
     cursor: pointer;
 }
 
-#logogymtrack{
-    width: 140px;
-    margin-left: 20px;    
+#botao_login {
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 48px;
+    background-color: var(--preto);
+    border: 2px solid var(--verde-secundario);
+    border-radius: 40px;
+    color: var(--branco);
+    text-decoration: none;
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-#mao_design{
-    position: absolute;
-    top: 105px;
-    left: 835px;
-    width: 700px;
+#botao_login:hover {
+    background-color: var(--verde-secundario);
+}
+
+main {
+    width: 100%;
+    margin: 0;
+    padding: 175px 48px 60px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    min-height: 520px;
+}
+
+.hero-conteudo {
+    max-width: 680px;
 }
 
 main section h1, h2, h3{
@@ -118,226 +168,390 @@ main section h1{
 main section h2{
     color: var(--verde-secundario);
     position: relative;
-    top: -90px;
 }
 
 main section h3{
     position: relative;
-    top: -130px;
 }
 
-main section p{
-    position: relative;
-    top: -120px;
-    left: 150px;
+.hero-descricao-linha {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
 }
 
-#icon_estrela{
-    position: relative;
-    top: -188px;
-    left: 50px;
-    width: 80px;
-    filter: drop-shadow(0px 0px 10px var(--verde-principal));
+#icon_estrela {
+    width: 68px;
+    flex-shrink: 0;
+    filter: drop-shadow(0px 0px 10px var(--verde));
+    position: absolute;
+    top: 69%;
+    left: 6%;
 }
 
-#botao_cadastro{
+.hero p {
+    max-width: 520px;
+}
+
+.hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#mao_design {
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    flex-shrink: 0;
+    margin-left: 65%;
+    margin-top: -30%;
+}
+
+#botao_cadastro, #botao_saibamais {
     font-weight: 600;
-    font-style: normal;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    position: relative;
-    top: -100px;
-    left: -30px;
-    width: 250px;
-    height: 60px;
-
-    background-color: var(--verde-principal);
+    width: 230px;
+    height: 56px;
     border-radius: 40px;
-
-    color: var(--preto);
     text-decoration: none;
     font-size: var(--font-size-base);
     cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    margin-top: 2%;
+    margin-left: 50px;
 }
 
-#botao_saibamais{
+#botao_cadastro {
+    background-color: var(--verde);
+    color: #040404;
+}
+
+#botao_saibamais {
+    background-color: var(--fundo-principal);
+    border: 2px solid var(--verde);
+    color: var(--texto-principal);
+}
+
+#recurso {
+    margin-top: 100px;
+}
+
+.text-section {
+    text-align: center;
+    font-size: var(--font-size-subtitulos);
     font-weight: 600;
-    font-style: normal;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    top: -100px;
-    width: 250px;
-    height: 60px;
-
-    background-color: var(--preto);
-    border: 2px solid var(--verde-principal);
-    border-radius: 40px;
-
-    color: white;
-    text-decoration: none;
-    font-size: var(--font-size-base);
-    cursor: pointer;
+    margin-bottom: 48px;
 }
 
-.text-section{  
-    position: relative;
-    left: 530px;
-    top: 50px;
-    font-size: var(--font-size-subtitulos);
-}
-
-.contraste{
-    color: var(--verde-principal);
-}
-
-.cards{
-    background-color: var(--preto);
-    border: 2px solid var(--verde-principal);
-    border-radius: 40px;
-    width: 450px;
-    height: 550px;
-}
-
-.titulo-cards{
-    position: relative;
-    top: 50px;
-    left: 30px;
-    font-size: var(--font-size-subtitulos);
-}
-
-.subtitulo-cards{
-    position: relative;
-    top: 50px;
-    left: 60px;
-    font-size: var(--font-size-pequena);
-}
-
-.halter{
-    position: relative;
-    top: 60px;
-    left: 50px;
-    width: 350px;
+.contraste {
+    color: var(--verde-secundario);
 }
 
 .all-cards {
-    margin-top: 120px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.registrecada{
+    margin-top: -10%;
+    margin-left: 8%;
+}
+
+.cards {
+    background-color: var(--fundo-login);
+    border: 2px solid var(--verde-secundario);
+    border-radius: 40px;
+    padding: 36px 24px;
+    width: 100%;
+    min-height: 440px;
     display: flex;
-    gap: 40px; /* Espaço entre os cards */
-    justify-content: center;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
 }
 
-#Registre-treino{
-    position: relative;
-    left: 55px;
-}
-
-#alcance-objetivos{
-    position: relative;
-    left: 30px;
-}
-
-.titulo-sobre{
-    position: relative;
-    top: 180px;
-    left: 50px;
-    font-size: var(--font-size-subtituloup);
-}
-
-.progresso-up{
-    color: var(--verde-principal);
-}
-
-.texto{
-    position: relative;
-    top: 150px;
-    left: 50px;
-    font-size: var(--font-size-navbar);
-}
-
-.grafico-linha{
-    position: relative;
-    top: -800px;
-    left: 750px;
-    width: 700px;
-}
-
-.cada-treino{
-    position: relative;
-    top: -30px;
-}
-
-.pronto-evoluir{
-    position: relative;
-    top: -400px;
-    left: 550px;
+.titulo-cards {
     font-size: var(--font-size-subtitulos);
+    font-weight: 700;
+    line-height: 1.2;
 }
 
-.sub-evoluir{
+.subtitulo-cards {
+    font-size: var(--font-size-pequena);
+    max-width: 280px;
+}
+
+.imgcard {
+    width: 100%;
+    max-width: 220px;
+    margin-top: auto;
+}
+
+.titulo-sobre {
+    margin-top: 100px;
+    font-size: var(--font-size-subtituloup);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.progresso-up {
+    color: var(--verde-secundario);
+}
+
+.texto {
+    margin: 24px auto 0;
     font-size: var(--font-size-navbar);
-    position: relative;
-    top: -370px;
-    left: 425px;
+    max-width: 780px;
+    text-align: center;
 }
 
-#botao-footer{
+.grafico-linha {
+    display: block;
+    width: 100%;
+    max-width: 580px;
+    margin: 48px auto 0;
+}
+
+.card-jornada {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    margin-top: 10%;
+    margin-right: 5%;
+}
+
+.card-jornada h3 {
+    color: var(--verde-secundario);
+    font-size: var(--font-size-subtitulos);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.card-jornada ol {
+    color: var(--texto-principal);
+    font-size: var(--font-size-navbar);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: center;
+    margin-left: 22%;
+}
+
+.card-jornada ol li strong {
+    color: var(--verde-secundario);
+}
+
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 80px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.pronto-evoluir {
+    font-size: var(--font-size-subtitulos);
+    font-weight: 700;
+}
+
+.sub-evoluir {
+    font-size: var(--font-size-navbar);
+    max-width: 600px;
+}
+
+#botao-footer {
     font-weight: 600;
-    font-style: normal;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    position: relative;
-    top: -300px;
-    left: 600px;
-    width: 250px;
-    height: 60px;
-
-    background-color: var(--verde-principal);
+    width: 240px;
+    height: 56px;
+    margin-top: 12px;
+    background-color: var(--verde);
     border-radius: 40px;
-
-    color: var(--preto);
+    color: #040404;
     text-decoration: none;
     font-size: var(--font-size-base);
     cursor: pointer;
 }
 
-footer{
-    margin: 0;
-    margin-top: 20px;
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-conteudo {
+        max-width: 100%;
+    }
+
+    .hero h1,
+    .hero h2,
+    .hero h3 {
+        font-size: 56px;
+    }
+
+    .hero-descricao-linha {
+        justify-content: center;
+    }
+
+    .hero-acoes {
+        justify-content: center;
+    }
+
+    #mao_design {
+        max-width: 440px;
+    }
+
+    .all-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.card-jornada {
-    background-color: var(--preto);
-    border: 2px solid var(--verde-principal);
-    border-radius: 40px;
-    width: 80%;
-    max-width: 1200px;
-    margin: 50px auto;
-    padding: 40px;
-    position: relative;
-    top: 200px;
+@media (min-width: 581px) and (max-width: 900px){
+    #mao_design{
+        display: none;
+    }
+
+    #icon_estrela{
+        display: none;
+    }
+
+    main section h1, h2, h3{
+    font-size: var(--font-size-subtituloup);
+    }
+    .card-jornada ol{
+        margin-right: 10%;
+    }
+
+    .card-jornada{
+        margin-top: 15%;
+    }
+
+    .card-jornada h3{
+        margin-right: 5%;
+    }
+
+    main{
+        margin-top: 5%;
+    }
+
+    .registrecada{
+        margin-top: 0%;
+    }
 }
 
-.card-jornada h3 {
-    color: var(--verde-principal);
+@media (min-width: 1920px){
+    main{
+        margin-top: 5%;
+    }
+
+    #icon_estrela{
+        margin-top: -6.5%;
+    }
+
+    #mao_design{
+        margin-left: 65%;
+        max-width: 700px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 14px 20px;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        order: 3;
+        z-index: 1001;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+        position: absolute;
+        top: 72px;
+        right: 20px;
+        width: 220px;
+        padding: 20px;
+        border-radius: 16px;
+        background-color: var(--verde-secundario);
+        z-index: 1000;
+    }
+
+    nav ul.ativo {
+        display: flex;
+    }
+
+    nav ul a {
+        color: #FBFEF9;
+    }
+
+    #botao_login {
+        width: 120px;
+        height: 40px;
+        font-size: var(--font-size-pequena);
+    }
+
+    main {
+        padding: 130px 20px 40px;
+    }
+
+    #icon_estrela {
+        width: 52px;
+    }
+
+    #botao_cadastro,
+    #botao_saibamais {
+        width: 100%;
+        margin-top: 5%;
+        margin-left: 0;
+    }
+
+    .all-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-sobre {
+        font-size: 36px;
+    }
+
+    #mao_design{
+        display: none;
+    }
+
+    main section h1, h2, h3{
     font-size: var(--font-size-subtitulos);
-    margin-bottom: 20px;
-    position: static; /* sobrescreve o position relative genérico de h3 se necessário */
-}
+    }
 
-.card-jornada ol {
-    color: var(--branco);
-    font-size: var(--font-size-navbar);
-    padding-left: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
+    main{
+        margin-top: 20%;
+    }
 
-.card-jornada ol li strong {
-    color: var(--verde-principal);
+    #icon_estrela{
+        display: none;
+    }
+
+    .card-jornada{
+        margin-right: 20%;
+        margin-top: 20%;
+    }
 }
