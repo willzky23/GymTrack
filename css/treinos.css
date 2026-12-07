@@ -27,7 +27,6 @@ body {
     width: 100vw;
 }
 
-
 .barra-lateral {
     width: 260px;
     background-color: var(--cinza-barra-lateral);
@@ -96,7 +95,6 @@ body {
     color: var(--cinza-texto);
 }
 
-
 .conteudo-principal {
     flex: 1;
     padding: 40px 60px;
@@ -126,19 +124,20 @@ body {
 .card-treino {
     border: 1.5px solid var(--verde);
     border-radius: 16px;
-    padding: 16px 20px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     gap: 20px;
+    text-decoration: none;
+    color: inherit;
     cursor: pointer;
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .card-treino:hover {
-    background-color: rgba(31, 234, 51, 0.03);
+    background-color: rgba(31, 234, 51, 0.05);
     transform: translateX(4px);
 }
-
 
 .bloco-dia {
     background-color: var(--cinza-bloco-dia);
@@ -154,6 +153,9 @@ body {
     flex-shrink: 0;
 }
 
+.info-treino {
+    flex: 1;
+}
 
 .info-treino h3 {
     font-size: 1.1rem;
@@ -165,4 +167,20 @@ body {
 .info-treino p {
     font-size: 0.85rem;
     color: var(--cinza-texto);
+}
+
+.badge-detalhes {
+    background-color: var(--cinza-bloco-dia);
+    color: var(--verde);
+    border: 1px solid var(--verde);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-treino:hover .badge-detalhes {
+    background-color: var(--verde);
+    color: var(--preto);
 }

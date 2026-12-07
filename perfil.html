@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Configurações - GymTrack</title>
+</head>
+<body>
+    <div class="container-aplicacao">
+        <aside class="barra-lateral">
+            <div class="topo-barra-lateral">
+                <div class="marca">
+                    <div class="caixa-logo">
+                        <img src="img/Group.svg" alt="GymTrack Logo">
+                    </div>
+                    <span>GymTrack</span>
+                </div>
+
+                <nav class="menu-navegacao" aria-label="Menu principal">
+                    <a href="home.html" class="item-navegacao">Início</a>
+                    <a href="treinos.html" class="item-navegacao">Treinos</a>
+                    <a href="perfil.html" class="item-navegacao ativo" aria-current="page">Perfil</a>
+                </nav>
+            </div>
+
+            <div class="rodape-barra-lateral">
+                <a href="index.html" class="item-navegacao sair">Sair</a>
+            </div>
+        </aside>
+
+        <main class="conteudo-principal">
+            <header class="cabecalho-perfil">
+                <h1>Configurações</h1>
+            </header>
+
+            <div class="grid-desktop-perfil">
+                <section class="coluna-perfil-visual" aria-labelledby="nome-perfil">
+                    <div class="cabecalho-usuario">
+                        <div class="avatar-usuario" role="img" aria-label="Avatar do perfil de André Luis Vasconcelos">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="nome-perfil">André Luis Vasconcelos</h2>
+                            <p class="email-perfil" id="email-perfil-display">andre@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="pilulas-status">
+                        <span class="pilula-info" id="pilula-meta">Meta: 90 KG</span>
+                        <span class="pilula-info">Frequência: 5x/semana</span>
+                    </div>
+
+                    <div class="caixa-nivel">
+                        <h3>Nível</h3>
+                        <p id="texto-nivel-atual">Intermediário</p>
+
+                        <dl class="lista-definicao-perfil">
+                            <dt>Peso atual:</dt>
+                            <dd>77,6 KG</dd>
+                            <dt>Foco principal:</dt>
+                            <dd id="texto-objetivo-atual">Hipertrofia</dd>
+                        </dl>
+                    </div>
+
+                    <div class="botoes-conta">
+                        <button type="button" class="btn-excluir-conta" id="btn-excluir-conta">Excluir conta</button>
+                        <a href="login.html" class="btn-sair-conta" id="btn-sair-conta">
+                            <span>Sair</span>
+                            <span class="icone-sair" aria-hidden="true">↪</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="coluna-editar-dados" aria-labelledby="titulo-form-perfil">
+                    <h2 id="titulo-form-perfil">Atualizar Dados e Metas</h2>
+
+                    <div id="banner-sucesso" class="banner-sucesso oculto" role="status">
+                        Dados atualizados com sucesso!
+                    </div>
+
+                    <form action="perfil.html" method="post" id="form-perfil" class="form-completo" novalidate>
+                        <fieldset class="grupo-fieldset">
+                            <legend>Informações Pessoais</legend>
+                            <div class="grid-campos">
+                                <div class="campo-grupo">
+                                    <label for="nome">Nome completo *</label>
+                                    <input type="text" id="nome" name="nome" value="André Luis Vasconcelos" placeholder="Seu nome completo" minlength="3" required>
+                                    <span class="msg-erro" id="erro-nome"></span>
+                                </div>
+
+                                <div class="campo-grupo">
+                                    <label for="email">E-mail *</label>
+                                    <input type="email" id="email" name="email" value="andre@gmail.com" placeholder="seuemail@dominio.com" required>
+                                    <span class="msg-erro" id="erro-email"></span>
+                                </div>
+
+                                <div class="campo-grupo">
+                                    <label for="newPassword">Nova senha (opcional)</label>
+                                    <input type="password" id="newPassword" name="newPassword" placeholder="Deixe vazio para manter" minlength="6">
+                                    <span class="msg-erro" id="erro-senha"></span>
+                                </div>
+
+                                <div class="campo-grupo">
+                                    <label for="confirmPassword">Confirmar nova senha</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repita apenas se alterar" minlength="6">
+                                    <span class="msg-erro" id="erro-confirmar-senha"></span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="grupo-fieldset">
+                            <legend>Preferências de Treino</legend>
+                            <div class="grid-campos">
+                                <div class="campo-grupo">
+                                    <label for="metaPeso">Meta de peso (KG) *</label>
+                                    <input type="number" id="metaPeso" name="metaPeso" value="90" min="30" max="250" placeholder="Ex.: 90" required>
+                                    <span class="msg-erro" id="erro-peso"></span>
+                                </div>
+
+                                <div class="campo-grupo">
+                                    <label for="objetivo">Objetivo principal *</label>
+                                    <select id="objetivo" name="objetivo" required>
+                                        <option value="Hipertrofia" selected>Hipertrofia</option>
+                                        <option value="Ganho de Força">Ganho de Força</option>
+                                        <option value="Resistência Muscular">Resistência Muscular</option>
+                                    </select>
+                                </div>
+
+                                <div class="campo-grupo largura-total">
+                                    <span class="label-grupo-radio">Nível de experiência *</span>
+                                    <div class="opcoes-radio">
+                                        <label for="niv-ini"><input type="radio" id="niv-ini" name="nivel" value="Iniciante"> Iniciante</label>
+                                        <label for="niv-int"><input type="radio" id="niv-int" name="nivel" value="Intermediário" checked> Intermediário</label>
+                                        <label for="niv-ava"><input type="radio" id="niv-ava" name="nivel" value="Avançado"> Avançado</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="acoes-formulario">
+                            <button type="submit" class="btn-salvar-perfil">Salvar Alterações</button>
+                            <button type="reset" class="btn-limpar-perfil" id="btn-limpar-perfil">Limpar</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/perfil.js"></script>
+</body>
+</html>

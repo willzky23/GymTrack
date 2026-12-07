@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/detalhes-treino.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Detalhes do Treino - GymTrack</title>
+</head>
+<body>
+    <div class="container-aplicacao">
+        <aside class="barra-lateral">
+            <div class="topo-barra-lateral">
+                <div class="marca">
+                    <div class="caixa-logo">
+                        <img src="img/Group.svg" alt="GymTrack Logo">
+                    </div>
+                    <span>GymTrack</span>
+                </div>
+
+                <nav class="menu-navegacao" aria-label="Menu principal">
+                    <a href="home.html" class="item-navegacao">Início</a>
+                    <a href="treinos.html" class="item-navegacao ativo" aria-current="page">Treinos</a>
+                    <a href="perfil.html" class="item-navegacao">Perfil</a>
+                </nav>
+            </div>
+
+            <div class="rodape-barra-lateral">
+                <a href="index.html" class="item-navegacao sair">Sair</a>
+            </div>
+        </aside>
+
+        <main class="conteudo-principal">
+            <header class="cabecalho-detalhes">
+                <div>
+                    <h1>Meus <span>Treinos</span></h1>
+                    <p class="subtitulo-dia" id="dia-selecionado">Segunda-feira — Peito e tríceps</p>
+                </div>
+
+                <div class="dropdown-dias">
+                    <button type="button" class="btn-dropdown" id="btn-dropdown-dia" aria-expanded="false" aria-controls="menu-dias">
+                        Trocar dia da semana ▾
+                    </button>
+                    <ul class="menu-dropdown" id="menu-dias">
+                        <li><button type="button" class="opcao-dia" data-chave="seg">Segunda-feira</button></li>
+                        <li><button type="button" class="opcao-dia" data-chave="ter">Terça-feira</button></li>
+                        <li><button type="button" class="opcao-dia" data-chave="qua">Quarta-feira</button></li>
+                        <li><button type="button" class="opcao-dia" data-chave="sex">Sexta-feira</button></li>
+                        <li><button type="button" class="opcao-dia" data-chave="sab">Sábado</button></li>
+                    </ul>
+                </div>
+            </header>
+
+            <div class="centro-detalhes">
+                <section class="card-ficha-detalhes" id="card-ficha" aria-labelledby="dia-selecionado">
+                    <div id="conteudo-grupos-musculares">
+                        <article class="grupo-muscular">
+                            <h2>Peito</h2>
+                            <ul class="lista-exercicios">
+                                <li><span>Supino reto:</span> <strong>50KG</strong></li>
+                                <li><span>Voador:</span> <strong>100KG</strong></li>
+                                <li><span>Crossover:</span> <strong>40KG</strong></li>
+                            </ul>
+                        </article>
+
+                        <article class="grupo-muscular">
+                            <h2>Ombro</h2>
+                            <ul class="lista-exercicios">
+                                <li><span>Elevação lateral:</span> <strong>20KG</strong></li>
+                                <li><span>Desenvolvimento:</span> <strong>30KG</strong></li>
+                            </ul>
+                        </article>
+
+                        <article class="grupo-muscular">
+                            <h2>Tríceps</h2>
+                            <ul class="lista-exercicios">
+                                <li><span>Tríceps na polia:</span> <strong>40KG</strong></li>
+                                <li><span>Tríceps francês:</span> <strong>20KG</strong></li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <div class="grupo-botoes-ficha">
+                        <button type="button" class="btn-ficha btn-editar" id="btn-editar-ficha">Editar</button>
+                        <a href="treinos.html" class="btn-ficha btn-fechar">Fechar</a>
+                        <button type="button" class="btn-ficha btn-excluir" id="btn-excluir-ficha">Excluir</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/detalhes-treino.js"></script>
+</body>
+</html>
