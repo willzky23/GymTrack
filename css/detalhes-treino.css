@@ -166,6 +166,7 @@ body {
 .lista-exercicios li strong {
   color: var(--texto-principal);
   font-weight: 400;
+  margin-left: 1%;
 }
 
 .grupo-botoes-ficha {

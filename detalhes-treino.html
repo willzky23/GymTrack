@@ -9,68 +9,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/detalhes-treino.css">
 </head>
+
 <body>
   <div class="app-container">
     <header class="top-header-detalhes">
       <div>
         <h1>Meus treinos</h1>
-        <p class="subtitulo-dia" id="dia-selecionado">Segunda-feira</p>
-      </div>
-
-      <div class="dropdown-dias">
-        <button type="button" class="btn-dropdown" id="btn-dropdown-dia" aria-expanded="false" aria-controls="menu-dias">
-          Dia ▾
-        </button>
-        <ul class="menu-dropdown" id="menu-dias">
-          <li><button type="button" class="opcao-dia" data-chave="seg">Segunda-feira</button></li>
-          <li><button type="button" class="opcao-dia" data-chave="ter">Terça-feira</button></li>
-          <li><button type="button" class="opcao-dia" data-chave="qua">Quarta-feira</button></li>
-          <li><button type="button" class="opcao-dia" data-chave="sex">Sexta-feira</button></li>
-          <li><button type="button" class="opcao-dia" data-chave="sab">Sábado</button></li>
-        </ul>
+        <p class="subtitulo-dia" id="dia-selecionado">
+          Carregando...
+        </p>
       </div>
     </header>
 
     <main class="main-content">
-      <section class="card-ficha-detalhes" id="card-ficha" aria-labelledby="dia-selecionado">
+      <section class="card-ficha-detalhes" id="card-ficha" aria-labelledby="titulo-treino">
+        <h2 id="titulo-treino">Carregando treino...</h2>
+
         <div id="conteudo-grupos-musculares">
-          <article class="grupo-muscular">
-            <h2>Peito</h2>
-            <ul class="lista-exercicios">
-              <li><span>Supino reto:</span> <strong>50KG</strong></li>
-              <li><span>Voador:</span> <strong>100KG</strong></li>
-              <li><span>Crossover:</span> <strong>40KG</strong></li>
-            </ul>
-          </article>
-
-          <article class="grupo-muscular">
-            <h2>Ombro</h2>
-            <ul class="lista-exercicios">
-              <li><span>Elevação lateral:</span> <strong>20KG</strong></li>
-              <li><span>Desenvolvimento:</span> <strong>30KG</strong></li>
-            </ul>
-          </article>
-
-          <article class="grupo-muscular">
-            <h2>Tríceps</h2>
-            <ul class="lista-exercicios">
-              <li><span>Tríceps na polia:</span> <strong>40KG</strong></li>
-              <li><span>Tríceps francês:</span> <strong>20KG</strong></li>
-            </ul>
-          </article>
+          <p>Carregando exercícios...</p>
         </div>
 
         <div class="grupo-botoes-ficha">
-          <button type="button" class="btn-ficha btn-editar" id="btn-editar-ficha">Editar</button>
-          <a href="treinos.html" class="btn-ficha btn-fechar">Fechar</a>
-          <button type="button" class="btn-ficha btn-excluir" id="btn-excluir-ficha">Excluir</button>
+
+          <a href="treinos.html" class="btn-ficha btn-fechar">
+            Voltar
+          </a>
+
+          <button
+            type="button"
+            class="btn-ficha btn-excluir"
+            id="btn-excluir-ficha"
+          >
+            Excluir
+          </button>
+
         </div>
+
       </section>
+
     </main>
 
     <footer class="bottom-footer">
       <nav aria-label="Navegação principal do sistema">
+
         <ul class="nav-list">
+
           <li>
             <a href="home.html" class="nav-item" aria-label="Início">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -78,6 +61,7 @@
               </svg>
             </a>
           </li>
+
           <li>
             <a href="treinos.html" class="nav-item" aria-current="page" aria-label="Meus Treinos">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -85,6 +69,7 @@
               </svg>
             </a>
           </li>
+
           <li>
             <a href="evolucao.html" class="nav-item" aria-label="Gráficos e Evolução">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -92,6 +77,7 @@
               </svg>
             </a>
           </li>
+
           <li>
             <a href="perfil.html" class="nav-item" aria-label="Configurações Gerais">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -99,11 +85,14 @@
               </svg>
             </a>
           </li>
+
         </ul>
       </nav>
     </footer>
+
   </div>
 
-  <script src="js/detalhes-treino.js"></script>
+  <script type="module" src="js/detalhes-treino.js"></script>
+
 </body>
 </html>

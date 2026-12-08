@@ -178,8 +178,43 @@ body {
   flex-shrink: 0;
 }
 
-.treino-card {
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
   gap: 0.6rem;
+}
+
+.section-label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.treino-card {
+  background-color: var(--fundo-login);
+  border: 2px solid var(--verde-secundario);
+  border-radius: var(--raio-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: var(--sombra-card);
+}
+
+.treino-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.exercicios-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exercicios-lista li {
+  font-size: 0.85rem;
+  color: var(--texto-principal);
 }
 
 .info-treino h3 {
