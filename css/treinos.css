@@ -7,7 +7,7 @@
   --texto-nav: #040404;
   --cinza-escuro: #393F41;
   --cinza-claro: #E2E6E1;
-
+  
   --verde-borda-card: rgba(88, 129, 87, 0.55);
   --verde-suave: rgba(31, 234, 51, 0.16);
   --transicao: 0.25s ease;
@@ -18,8 +18,7 @@
   --fonte-principal: 'Poppins', system-ui, -apple-system, sans-serif;
 
   --raio-sm: 12px;
-  --raio-md: 20px;
-  --raio-lg: 24px;
+  --raio-md: 22px;
   --raio-pill: 999px;
 }
 
@@ -39,32 +38,28 @@ body.light-mode {
 
 body {
   background-color: var(--fundo-principal);
-  background-image: radial-gradient(circle at top center, rgba(88, 129, 87, 0.14), transparent 45%);
   color: var(--texto-principal);
   font-family: var(--fonte-principal);
-  line-height: 1.45;
+  line-height: 1.4;
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color var(--transicao), color var(--transicao);
 }
 
 .app-container {
   width: 100%;
-  max-width: 430px;
+  max-width: 440px;
   min-height: 100vh;
-  padding: 1.75rem 1.25rem 6.75rem;
+  padding: 2rem 1.25rem 6.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  position: relative;
 }
 
 @media (min-width: 768px) {
   .app-container {
     max-width: 680px;
-    padding-top: 2.5rem;
+    padding-top: 3rem;
   }
 }
 
@@ -79,9 +74,6 @@ body {
 .top-header h1 {
   font-size: 2rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--texto-principal);
 }
 
 .profile-menu-wrapper {
@@ -146,109 +138,89 @@ body {
 .main-content {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.25rem;
 }
 
-.dashboard-section {
+.lista-treinos {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  animation: aparecerSuave 0.35s ease both;
+  gap: 0.9rem;
 }
 
-.section-label {
-  font-size: 0.95rem;
-  font-weight: 500;
+.card-treino {
+  background-color: var(--fundo-login);
+  border: 2px solid var(--verde-secundario);
+  border-radius: var(--raio-md);
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  text-decoration: none;
   color: var(--texto-principal);
-  padding-left: 0.15rem;
+  transition: border-color var(--transicao), transform var(--transicao);
 }
 
-.card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)) var(--fundo-login);
-  border-radius: var(--raio-lg);
-  padding: 1.2rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  box-shadow: var(--sombra-card);
-  transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+.card-treino:hover {
+  border-color: var(--verde);
+  transform: translateX(3px);
 }
 
-.card-green {
-  border: 1.5px solid var(--verde-borda-card);
-}
-
-.card-green:hover {
-  transform: translateY(-2px);
-  border-color: var(--verde-secundario);
-}
-
-.card-blue {
-  border: 1.5px solid #1E88E5;
-  min-height: 150px;
-  justify-content: space-between;
+.bloco-dia {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--raio-sm);
+  background-color: var(--cinza-escuro);
+  color: var(--texto-principal);
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .treino-card {
   gap: 0.6rem;
 }
 
-.treino-titulo {
-  font-size: 1.05rem;
+.info-treino h3 {
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--texto-principal);
-  letter-spacing: -0.01em;
+  margin-bottom: 2px;
 }
 
-.exercicios-lista {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.85rem;
+.info-treino p {
+  font-size: 0.8rem;
   color: var(--cinza-claro);
 }
 
-.exercicios-lista li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.12rem 0;
-}
-
-.exercicios-lista li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
+.badge-detalhes {
+  background-color: var(--cinza-escuro);
+  color: var(--verde);
+  border: 1px solid var(--verde-secundario);
+  padding: 0.45rem 0.9rem;
   border-radius: var(--raio-pill);
-  background-color: var(--verde-secundario);
-  margin-right: 0.55rem;
-  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--transicao), color var(--transicao);
 }
 
-.exercicios-lista li {
-  justify-content: flex-start;
+.card-treino:hover .badge-detalhes {
+  background-color: var(--verde);
+  color: var(--texto-nav);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 0.72rem 1.25rem;
+  padding: 0.8rem 1.2rem;
   border-radius: var(--raio-pill);
-  font-family: var(--fonte-principal);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: transform var(--transicao), background-color var(--transicao), box-shadow var(--transicao), filter var(--transicao);
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--verde);
-  outline-offset: 2px;
 }
 
 .btn-full {
@@ -511,10 +483,10 @@ body {
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 430px;
-  background: linear-gradient(to top, var(--fundo-principal) 75%, rgba(4, 4, 4, 0));
-  padding: 0.85rem 1.25rem 1.15rem;
-  z-index: 15;
+  max-width: 440px;
+  background-color: var(--fundo-principal);
+  padding: 0.75rem 1.25rem 1.1rem;
+  z-index: 10;
 }
 
 @media (min-width: 768px) {
@@ -536,21 +508,14 @@ body {
   border-radius: var(--raio-pill);
   background-color: var(--cinza-escuro);
   color: var(--texto-principal);
-  border: 1px solid rgba(251, 254, 249, 0.08);
   display: grid;
   place-items: center;
-  box-shadow: var(--sombra-card);
-  transition: transform var(--transicao), background-color var(--transicao), color var(--transicao);
+  transition: background-color var(--transicao), transform var(--transicao);
 }
 
 .nav-item:hover {
-  transform: translateY(-3px);
-  border-color: var(--verde-secundario);
-}
-
-.nav-item:focus-visible {
+  transform: translateY(-2px);
   outline: 2px solid var(--verde);
-  outline-offset: 2px;
 }
 
 .nav-item[aria-current="page"] {
