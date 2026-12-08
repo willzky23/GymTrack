@@ -20,167 +20,83 @@
         </nav>
     </header>
 
-    <main class="conteudo">
+<main class="conteudo">
+    <section class="painel-criacao" aria-labelledby="titulo-principal">
+         
+        <div class="form-container">
+            <h1 id="titulo-principal">Crie seu treino!</h1>
 
-        <section class="painel-criacao" aria-labelledby="titulo-principal">
-
-            <div class="form-container">
-
-                <h1 id="titulo-principal">Crie seu treino!</h1>
-
-                <form
-                    id="form-criar-treino"
-                    action="criar-treino.html"
-                    method="post"
-                >
-
+            <form id="form-criar-treino" action="criar-treino.html" method="post">
                     <fieldset class="grupo-formulario">
-                        <legend>Informações do treino</legend>
+                    <legend>Informações do treino</legend>
 
-                        <div class="form-group">
-                            <label for="nome-treino">Nome do treino</label>
+            <div class="form-group">
+            <label for="nome-treino">Nome do treino</label>
 
-                            <input
-                                type="text"
-                                id="nome-treino"
-                                name="nome-treino"
-                                placeholder="Ex: Treino de superiores"
-                                minlength="3"
-                                maxlength="50"
-                                required
-                            >
+            <input type="text" id="nome-treino" name="nome-treino" placeholder="Ex: Treino de superiores" minlength="3"maxlength="50"required>
+            <span class="error-msg" id="erro-nome-treino" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+            <label for="dia-treino">Dia do treino</label>
 
-                            <span
-                                class="error-msg"
-                                id="erro-nome-treino"
-                                aria-live="polite"
-                            ></span>
-                        </div>
+            <select id="dia-treino" name="dia-treino" required>
+                <option value="" disabled selected>Selecione o dia</option>
+                <option value="Segunda-feira">Segunda-feira</option>
+                <option value="Terça-feira">Terça-feira</option>
+                <option value="Quarta-feira">Quarta-feira</option>
+                <option value="Quinta-feira">Quinta-feira</option>
+                <option value="Sexta-feira">Sexta-feira</option>
+                <option value="Sábado">Sábado</option>
+                <option value="Domingo">Domingo</option>
+            </select>
 
-                        <div class="form-group">
-                            <label for="dia-treino">Dia do treino</label>
+            <span class="error-msg" id="erro-dia-treino" aria-live="polite"></span>
+            </div>
+            </fieldset>
 
-                            <select
-                                id="dia-treino"
-                                name="dia-treino"
-                                required
-                            >
-                                <option value="" disabled selected>
-                                    Selecione o dia
-                                </option>
-                                <option value="Segunda-feira">Segunda-feira</option>
-                                <option value="Terça-feira">Terça-feira</option>
-                                <option value="Quarta-feira">Quarta-feira</option>
-                                <option value="Quinta-feira">Quinta-feira</option>
-                                <option value="Sexta-feira">Sexta-feira</option>
-                                <option value="Sábado">Sábado</option>
-                                <option value="Domingo">Domingo</option>
-                            </select>
+            <fieldset class="grupo-formulario grupo-exercicios">
 
-                            <span
-                                class="error-msg"
-                                id="erro-dia-treino"
-                                aria-live="polite"
-                            ></span>
-                        </div>
-                    </fieldset>
+            <legend>Exercícios e cargas</legend>
 
-                    <fieldset class="grupo-formulario grupo-exercicios">
+            <div id="lista-campos-exercicio">
 
-                        <legend>Exercícios e cargas</legend>
+            <div class="exercicio-row">
+            <div class="form-group">
+            <label for="exercicio-1">Exercício</label>
+                <input type="text" id="exercicio-1" name="exercicio[]" placeholder="Ex: Supino reto" minlength="2" maxlength="50" required>
+                <span class="error-msg erro-exercicio-item" aria-live="polite"></span>
+            </div>
 
-                        <div id="lista-campos-exercicio">
+            <div class="form-group carga-group">
+                <label for="carga-1">Carga (kg)</label>
+                    <input type="number" id="carga-1" name="carga[]" placeholder="40" min="1" max="999" step="0.5" required>
+                    <span class="error-msg erro-carga-item" aria-live="polite"></span>
 
-                            <div class="exercicio-row">
+            <div class="form-group repeticoes-group">
+                <label for="repeticoes-1">Repetições</label>
+                    <input type="number" id="repeticoes-1" name="repeticoes[]" placeholder="12" min="1" max="999" step="1" required>
+                    <span class="error-msg erro-repeticoes-item" aria-live="polite"></span>
+                    </div>
+            </div>
+            </div>
+            </div>
 
-                                <div class="form-group">
-                                    <label for="exercicio-1">Exercício</label>
-
-                                    <input
-                                        type="text"
-                                        id="exercicio-1"
-                                        name="exercicio[]"
-                                        placeholder="Ex: Supino reto"
-                                        minlength="2"
-                                        maxlength="50"
-                                        required
-                                    >
-
-                                    <span
-                                        class="error-msg erro-exercicio-item"
-                                        aria-live="polite"
-                                    ></span>
-                                </div>
-
-                                <div class="form-group carga-group">
-                                    <label for="carga-1">Carga (kg)</label>
-
-                                    <input
-                                        type="number"
-                                        id="carga-1"
-                                        name="carga[]"
-                                        placeholder="40"
-                                        min="1"
-                                        max="999"
-                                        step="0.5"
-                                        required
-                                    >
-
-                                    <span
-                                        class="error-msg erro-carga-item"
-                                        aria-live="polite"
-                                    ></span>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <button
-                            type="button"
-                            id="btn-add-exercicio"
-                            class="botao-adicionar"
-                            aria-label="Adicionar outro exercício"
-                            title="Adicionar exercício"
-                        >
-                            +
-                        </button>
-
+                    <button type="button" id="btn-add-exercicio" class="botao-adicionar" aria-label="Adicionar outro exercício" title="Adicionar exercício">+</button>
                     </fieldset>
 
                     <p id="mensagem" aria-live="polite"></p>
 
-                    <p
-                        id="sucesso-criar-treino"
-                        class="mensagem-sucesso"
-                        role="status"
-                    ></p>
-
+                    <p id="sucesso-criar-treino" class="mensagem-sucesso" role="status"></p>
                     <div class="botoes-formulario">
 
-                        <button type="submit" class="botao-continuar">
-                            Continuar
-                        </button>
-
-                        <button
-                            type="reset"
-                            id="btn-limpar-treino"
-                            class="botao-limpar"
-                        >
-                            Limpar campos
-                        </button>
-
+                    <button type="submit" class="botao-continuar">Continuar</button>
+                    <button type="reset" id="btn-limpar-treino" class="botao-limpar">Limpar campos</button>
                     </div>
-
                 </form>
-
             </div>
-
         </section>
-
     </main>
 
     <script type="module" src="js/cadastrotreinos.js"></script>
-
 </body>
 </html>

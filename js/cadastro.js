@@ -1,4 +1,3 @@
-
 import { auth, database } from "../firebase.js";
 
 import {
@@ -23,12 +22,7 @@ formulario.addEventListener("submit", async (evento) => {
     mensagem.textContent = "Criando sua conta...";
 
     try {
-        const resultado = await createUserWithEmailAndPassword(
-            auth,
-            email,
-            senha
-        );
-
+        const resultado = await createUserWithEmailAndPassword(auth, email, senha);
         const usuario = resultado.user;
 
         await set(ref(database, "usuarios/" + usuario.uid), {
@@ -38,7 +32,6 @@ formulario.addEventListener("submit", async (evento) => {
         });
 
         mensagem.textContent = "Cadastro realizado com sucesso!";
-
         window.location.href = "login.html";
 
     } catch (erro) {

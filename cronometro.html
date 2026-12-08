@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronômetro | GymTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/cronometro.css">
+</head>
+<body>
+  <div class="cronometro-container">
+    <header class="topo-cronometro">
+      <a href="home.html" class="btn-voltar" aria-label="Voltar para a tela inicial">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+    </header>
+
+    <main class="conteudo-cronometro">
+      <h1 class="sr-only">Cronômetro de Treino</h1>
+
+      <section class="painel-tempo" aria-label="Contador de tempo">
+        <output id="visor-cronometro" class="visor-tempo" aria-live="off">00:00:00.00</output>
+
+        <div class="controles-cronometro">
+          <button type="button" id="btn-iniciar" class="btn-pill btn-iniciar">
+            Iniciar
+          </button>
+
+          <button type="button" id="btn-pausar" class="btn-pill btn-pausar" disabled>
+            Pausar
+          </button>
+
+          <button type="button" id="btn-redefinir" class="btn-pill btn-redefinir">
+            Redefinir
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/cronometro.js"></script>
+</body>
+</html>

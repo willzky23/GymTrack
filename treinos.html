@@ -15,22 +15,81 @@
       <h1>Meus <span>treinos</span></h1>
     </header>
 
-    <main class="main-content">
-      <section class="lista-treinos" id="lista-treinos-container" aria-label="Treinos da semana">
-        <a href="detalhes-treino.html?dia=seg" class="card-treino">
-          <div class="bloco-dia">Seg</div>
-          <div class="info-treino">
-            <h3>Peito e tríceps</h3>
-            <p>6 exercícios</p>
-          </div>
-          <span class="badge-detalhes">Ver detalhes</span>
-        </a>
+    <main class="main-content" id="lista-treinos-container">
+      <section class="dashboard-section" aria-labelledby="dia-segunda">
+        <h2 id="dia-segunda" class="section-label">Segunda-feira</h2>
+        <article class="card card-green treino-card">
+          <h3 class="treino-titulo">Peito, Ombro e triceps</h3>
+          <ul class="exercicios-lista">
+            <li>Supino reto: 50KG</li>
+            <li>Voador: 100KG</li>
+            <li>Crossover: 40KG</li>
+          </ul>
+          <button type="button" class="btn btn-detalhes" data-treino-id="segunda">Ver detalhes</button>
+        </article>
+      </section>
 
-        <a href="detalhes-treino.html?dia=ter" class="card-treino">
-          <div class="bloco-dia">Ter</div>
-          <div class="info-treino">
-            <h3>Costas e bíceps</h3>
-            <p>6 exercícios</p>
+      <section class="dashboard-section" aria-labelledby="dia-terca">
+        <h2 id="dia-terca" class="section-label">Terça-feira</h2>
+        <article class="card card-green treino-card">
+          <h3 class="treino-titulo">Costas e Bíceps</h3>
+          <ul class="exercicios-lista">
+            <li>Remada curvada: 60KG</li>
+            <li>Puxada frontal: 70KG</li>
+            <li>Pulldown: 50KG</li>
+          </ul>
+          <button type="button" class="btn btn-detalhes" data-treino-id="terca">Ver detalhes</button>
+        </article>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="dia-quarta">
+        <h2 id="dia-quarta" class="section-label">Quarta-feira</h2>
+        <article class="card card-green treino-card">
+          <h3 class="treino-titulo">Pernas e Abdômen</h3>
+          <ul class="exercicios-lista">
+            <li>Agachamento: 80KG</li>
+            <li>Leg press: 120KG</li>
+            <li>Cadeira extensora: 90KG</li>
+          </ul>
+          <button type="button" class="btn btn-detalhes" data-treino-id="quarta">Ver detalhes</button>
+        </article>
+      </section>
+    </main>
+
+    <div class="cadastrar-treino-wrap">
+        <a href="cadastrotreinos.html">
+      <button type="button" id="btn-abrir-cadastro-treino" class="btn btn-primary btn-full">
+        Cadastrar treino
+      </button>
+      </a>
+    </div>
+
+    <div id="modal-detalhes-treino" class="modal-overlay" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detalhes-titulo">
+        <h2 id="detalhes-titulo">Detalhes do treino</h2>
+        <p id="detalhes-dia" class="meta-texto"></p>
+        <ul id="detalhes-exercicios" class="exercicios-lista detalhes-lista"></ul>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-fechar-detalhes" class="btn btn-secondary">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-cadastrar-treino" class="modal-overlay" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cadastro-treino-titulo">
+        <h2 id="cadastro-treino-titulo">Cadastrar treino</h2>
+        <form id="form-cadastrar-treino" action="#" method="post" novalidate>
+          <div class="form-group">
+            <label for="select-dia-treino">Dia da semana</label>
+            <select id="select-dia-treino" name="diaSemana" class="form-select" required>
+              <option value="Segunda-feira">Segunda-feira</option>
+              <option value="Terça-feira">Terça-feira</option>
+              <option value="Quarta-feira">Quarta-feira</option>
+              <option value="Quinta-feira">Quinta-feira</option>
+              <option value="Sexta-feira">Sexta-feira</option>
+              <option value="Sábado">Sábado</option>
+            </select>
           </div>
           <span class="badge-detalhes">Ver detalhes</span>
         </a>

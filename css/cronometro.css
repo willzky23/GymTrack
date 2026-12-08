@@ -1,0 +1,150 @@
+:root {
+  --verde: #1FEA33;
+  --verde-secundario: #588157;
+  --fundo-principal: #040404;
+  --texto-principal: #FBFEF9;
+  --cinza-escuro: #393F41;
+  --vermelho: #E51A1A;
+  --fonte-principal: "Poppins", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--fonte-principal);
+}
+
+body {
+  background-color: var(--fundo-principal);
+  color: var(--texto-principal);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.cronometro-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 1.5rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Botão circular de voltar no topo esquerdo */
+.topo-cronometro {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.btn-voltar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--cinza-escuro);
+  color: var(--verde);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-voltar:hover {
+  transform: scale(1.06);
+  background-color: #464d50;
+}
+
+.btn-voltar:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 3px;
+}
+
+.conteudo-cronometro {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.painel-tempo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2rem;
+  margin-bottom: 3.5rem;
+}
+
+.visor-tempo {
+  font-size: clamp(2.35rem, 9vw, 3.35rem);
+  font-weight: 700;
+  color: var(--verde);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  user-select: none;
+}
+
+.controles-cronometro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.btn-pill {
+  width: 165px;
+  padding: 0.78rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-pill:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn-pill:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-pill:focus-visible {
+  outline: 2px solid var(--texto-principal);
+  outline-offset: 3px;
+}
+
+.btn-pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-iniciar {
+  background-color: var(--verde);
+  color: var(--texto-principal);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.btn-pausar {
+  background-color: var(--verde-secundario);
+}
+
+.btn-redefinir {
+  background-color: var(--vermelho);
+}

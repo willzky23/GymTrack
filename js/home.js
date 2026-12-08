@@ -1,16 +1,45 @@
-// Importação do SDK modular do Firebase (v10+)
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { database, auth } from "../firebase.js";
 
-// Substitua pelos dados do seu projeto no Firebase Console
-const firebaseConfig = {
-  apiKey: "SUA_API_KEY",
-  authDomain: "seu-projeto.firebaseapp.com",
-  projectId: "seu-projeto",
-  storageBucket: "seu-projeto.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:000000000000"
-};
+import {
+    ref,
+    get
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app);
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const nomeTreino = document.getElementById("treino-hoje-nome");
+
+onAuthStateChanged(auth, async (usuario) => {
+    if (!usuario) return;
+
+    const dias = [
+        "Domingo",
+        "Segunda-feira",
+        "Terça-feira",
+        "Quarta-feira",
+        "Quinta-feira",
+        "Sexta-feira",
+        "Sábado"
+    ];
+
+    const diaAtual = dias[new Date().getDay()];
+
+    const caminho = ref(database, `usuarios/${usuario.uid}/treinos`);
+    const resultado = await get(caminho);
+
+    if (resultado.exists()) {
+        const treinos = Object.values(resultado.val());
+
+        const treinoHoje = treinos.find(
+            treino => treino.diaSemana === diaAtual
+        );
+
+        nomeTreino.textContent = treinoHoje
+            ? treinoHoje.titulo
+            : "Nenhum treino para hoje";
+    } else {
+        nomeTreino.textContent = "Nenhum treino cadastrado";
+    }
+});
