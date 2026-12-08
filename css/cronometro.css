@@ -41,7 +41,6 @@ body {
   flex-direction: column;
 }
 
-/* Botão circular de voltar no topo esquerdo */
 .topo-cronometro {
   display: flex;
   align-items: center;
@@ -58,6 +57,9 @@ body {
   place-items: center;
   text-decoration: none;
   transition: transform 0.2s ease, background-color 0.2s ease;
+  position: absolute;
+  left: 10px;
+  top: 10px;
 }
 
 .btn-voltar:hover {
