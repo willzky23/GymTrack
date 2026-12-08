@@ -1,5 +1,4 @@
 :root {
-  /* Paleta do GymTrack */
   --verde: #1FEA33;
   --verde-secundario: #588157;
   --fundo-principal: #040404;
@@ -9,23 +8,21 @@
   --cinza-escuro: #393F41;
   --cinza-claro: #E2E6E1;
 
-  /* Tokens complementares */
-  --verde-suave: rgba(31, 234, 51, 0.14);
-  --verde-borda-card: rgba(88, 129, 87, 0.72);
+  --verde-borda-card: rgba(88, 129, 87, 0.55);
+  --verde-suave: rgba(31, 234, 51, 0.16);
+  --transicao: 0.25s ease;
+  --sombra-card: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --sombra-destaque: 0 0 22px rgba(31, 234, 51, 0.25);
+
   --erro: #FF5252;
   --fonte-principal: 'Poppins', system-ui, -apple-system, sans-serif;
 
-  /* Raios, sombras e transições */
   --raio-sm: 12px;
   --raio-md: 20px;
   --raio-lg: 24px;
   --raio-pill: 999px;
-  --sombra-card: 0 10px 28px rgba(0, 0, 0, 0.55);
-  --sombra-destaque: 0 0 22px rgba(31, 234, 51, 0.25);
-  --transicao: 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Classe pronta para alternar para modo claro via JS */
 body.light-mode {
   --fundo-principal: #FBFEF9;
   --fundo-login: #F0F4EF;
@@ -34,20 +31,7 @@ body.light-mode {
   --sombra-card: 0 8px 24px rgba(4, 4, 4, 0.08);
 }
 
-@keyframes aparecerSuave {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -84,7 +68,6 @@ body {
   }
 }
 
-/* Cabeçalho */
 .top-header {
   display: flex;
   justify-content: space-between;
@@ -101,7 +84,6 @@ body {
   color: var(--texto-principal);
 }
 
-/* Menu de Perfil */
 .profile-menu-wrapper {
   position: relative;
 }
@@ -155,14 +137,12 @@ body {
   transition: background-color var(--transicao), color var(--transicao);
 }
 
-.profile-dropdown a:hover,
-.profile-dropdown a:focus-visible {
+.profile-dropdown a:hover, .profile-dropdown a:focus-visible {
   background-color: var(--verde);
   color: var(--texto-nav);
   font-weight: 600;
 }
 
-/* Seções e Cards */
 .main-content {
   display: flex;
   flex-direction: column;
@@ -209,7 +189,6 @@ body {
   justify-content: space-between;
 }
 
-/* Cards de Treinos e Exercícios */
 .treino-card {
   gap: 0.6rem;
 }
@@ -251,7 +230,6 @@ body {
   justify-content: flex-start;
 }
 
-/* Botões */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -322,7 +300,6 @@ body {
   margin-top: 0.35rem;
 }
 
-/* Home: Peso, Treino do Dia e Evolução */
 .peso-valor {
   font-size: 1.8rem;
   font-weight: 700;
@@ -364,8 +341,7 @@ body {
   transition: border-color var(--transicao), transform var(--transicao);
 }
 
-.card-pill-link:hover,
-.card-pill-link:focus-visible {
+.card-pill-link:hover, .card-pill-link:focus-visible {
   border-color: var(--verde);
   transform: translateX(3px);
 }
@@ -429,7 +405,6 @@ body {
   background-color: var(--verde);
 }
 
-/* Modais e Formulários */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -505,8 +480,7 @@ body {
   box-shadow: 0 0 0 3px var(--verde-suave);
 }
 
-.form-group input.input-invalid,
-.form-textarea.input-invalid {
+.form-group input.input-invalid, .form-textarea.input-invalid {
   border-color: var(--erro);
 }
 
@@ -530,41 +504,11 @@ body {
   margin-top: 0.5rem;
 }
 
-/* Cronômetro */
-.cronometro-box {
-  margin: 1rem 0;
-  padding: 1rem;
-  border-radius: var(--raio-md);
-  background-color: var(--fundo-principal);
-  border: 1px solid var(--verde-borda-card);
-  text-align: center;
-}
-
-.cronometro-label {
-  font-size: 0.78rem;
-  color: var(--cinza-claro);
-}
-
-.cronometro-tempo {
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: var(--verde);
-  margin: 0.3rem 0 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.cronometro-controles {
-  display: flex;
-  justify-content: center;
-  gap: 0.6rem;
-}
-
 .detalhes-lista {
   margin: 0.75rem 0;
   color: var(--texto-principal);
 }
 
-/* Navegação Inferior */
 .bottom-footer {
   position: fixed;
   bottom: 0;
@@ -617,4 +561,38 @@ body {
   background-color: var(--verde);
   color: var(--texto-nav);
   box-shadow: var(--sombra-destaque);
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 960px;
+    padding: 2.5rem 2rem 7.5rem;
+    gap: 2rem;
+  }
+
+  .top-header h1 {
+    font-size: 2.4rem;
+  }
+
+  .main-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.75rem;
+    align-items: start;
+  }
+
+  .cadastrar-treino-wrap {
+    grid-column: 1 / -1;
+    max-width: 360px;
+    justify-self: center;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .bottom-footer {
+    max-width: 960px;
+    padding: 0 2rem 1.35rem;
+    background: linear-gradient(to top, var(--fundo-principal) 60%, rgba(4, 4, 4, 0));
+  }
+
 }
