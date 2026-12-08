@@ -38,7 +38,7 @@
             <li>Puxada frontal: 70KG</li>
             <li>Pulldown: 50KG</li>
           </ul>
-          <button type="button" class="btn btn-detalhes" data-treino-id="terca">Ver detalhes</button>
+          <a href="detalhes-treino.html"><button type="button" class="btn btn-detalhes" data-treino-id="terca">Ver detalhes</button></a>
         </article>
       </section>
 
@@ -76,55 +76,7 @@
       </div>
     </div>
 
-    <div id="modal-cadastrar-treino" class="modal-overlay" hidden>
-      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cadastro-treino-titulo">
-        <h2 id="cadastro-treino-titulo">Cadastrar treino</h2>
-        <form id="form-cadastrar-treino" action="#" method="post" novalidate>
-          <div class="form-group">
-            <label for="select-dia-treino">Dia da semana</label>
-            <select id="select-dia-treino" name="diaSemana" class="form-select" required>
-              <option value="Segunda-feira">Segunda-feira</option>
-              <option value="Terça-feira">Terça-feira</option>
-              <option value="Quarta-feira">Quarta-feira</option>
-              <option value="Quinta-feira">Quinta-feira</option>
-              <option value="Sexta-feira">Sexta-feira</option>
-              <option value="Sábado">Sábado</option>
-            </select>
-          </div>
-          <span class="badge-detalhes">Ver detalhes</span>
-        </a>
-
-        <a href="detalhes-treino.html?dia=qua" class="card-treino">
-          <div class="bloco-dia">Qua</div>
-          <div class="info-treino">
-            <h3>Pernas</h3>
-            <p>6 exercícios</p>
-          </div>
-          <span class="badge-detalhes">Ver detalhes</span>
-        </a>
-
-        <a href="detalhes-treino.html?dia=sex" class="card-treino">
-          <div class="bloco-dia">Sex</div>
-          <div class="info-treino">
-            <h3>Upper body</h3>
-            <p>5 exercícios</p>
-          </div>
-          <span class="badge-detalhes">Ver detalhes</span>
-        </a>
-
-        <a href="detalhes-treino.html?dia=sab" class="card-treino">
-          <div class="bloco-dia">Sab</div>
-          <div class="info-treino">
-            <h3>Lower</h3>
-            <p>6 exercícios</p>
-          </div>
-          <span class="badge-detalhes">Ver detalhes</span>
-        </a>
-      </section>
-
-      <a href="cadastrotreinos.html" class="btn btn-primary btn-full">+ Cadastrar treino</a>
-    </main>
-
+    
     <footer class="bottom-footer">
       <nav aria-label="Navegação principal do sistema">
         <ul class="nav-list">
@@ -160,5 +112,7 @@
       </nav>
     </footer>
   </div>
+
+  <script type="module" src="js/treinos.js"></script>
 </body>
 </html>

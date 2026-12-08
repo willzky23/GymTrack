@@ -29,9 +29,9 @@ async function carregarTreinos(usuario) {
       return;
     }
 
-    const treinos = Object.values(resultado.val());
+    const treinos = Object.entries(resultado.val());
 
-    treinos.forEach((treino) => {
+    treinos.forEach(([id, treino]) => {
       const secao = document.createElement("section");
       secao.className = "dashboard-section";
 
@@ -68,8 +68,8 @@ async function carregarTreinos(usuario) {
       botao.textContent = "Ver detalhes";
 
       botao.addEventListener("click", () => {
-        abrirDetalhes(treino);
-      });
+        window.location.href = `detalhes-treino.html?id=${id}`;
+        });
 
       card.append(titulo, lista, botao);
       secao.append(tituloDia, card);

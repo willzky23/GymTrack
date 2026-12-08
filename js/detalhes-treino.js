@@ -1,114 +1,131 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const fichasPorDia = {
-        seg: {
-            titulo: "Segunda-feira — Peito e tríceps",
-            grupos: [
-                { nome: "Peito", exercicios: [["Supino reto:", "50KG"], ["Voador:", "100KG"], ["Crossover:", "40KG"]] },
-                { nome: "Ombro", exercicios: [["Elevação lateral:", "20KG"], ["Desenvolvimento:", "30KG"]] },
-                { nome: "Tríceps", exercicios: [["Tríceps na polia:", "40KG"], ["Tríceps francês:", "20KG"]] }
-            ]
-        },
-        ter: {
-            titulo: "Terça-feira — Costas e bíceps",
-            grupos: [
-                { nome: "Costas", exercicios: [["Puxada alta:", "70KG"], ["Remada curvada:", "60KG"], ["Pulldown:", "35KG"]] },
-                { nome: "Bíceps", exercicios: [["Rosca direta:", "30KG"], ["Rosca martelo:", "16KG"], ["Rosca concentrada:", "14KG"]] }
-            ]
-        },
-        qua: {
-            titulo: "Quarta-feira — Pernas",
-            grupos: [
-                { nome: "Quadríceps", exercicios: [["Agachamento livre:", "120KG"], ["Leg press 45°:", "200KG"], ["Cadeira extensora:", "65KG"]] },
-                { nome: "Posterior e Panturrilha", exercicios: [["Mesa flexora:", "50KG"], ["Panturrilha em pé:", "80KG"]] }
-            ]
-        },
-        sex: {
-            titulo: "Sexta-feira — Upper body",
-            grupos: [
-                { nome: "Superiores", exercicios: [["Supino inclinado:", "45KG"], ["Remada baixa:", "65KG"], ["Desenvolvimento halteres:", "24KG"], ["Tríceps corda:", "35KG"], ["Rosca alternada:", "16KG"]] }
-            ]
-        },
-        sab: {
-            titulo: "Sábado — Lower",
-            grupos: [
-                { nome: "Inferiores", exercicios: [["Levantamento terra:", "110KG"], ["Afundo com halteres:", "20KG"], ["Cadeira flexora:", "55KG"], ["Panturrilha sentado:", "50KG"]] }
-            ]
+
+import { database, auth } from "../firebase.js";
+
+import {
+  ref,
+  get,
+  remove
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const diaSelecionado = document.getElementById("dia-selecionado");
+const tituloTreino = document.getElementById("titulo-treino");
+const containerExercicios = document.getElementById("conteudo-grupos-musculares");
+const btnExcluir = document.getElementById("btn-excluir-ficha");
+
+const parametros = new URLSearchParams(window.location.search);
+const idTreino = parametros.get("id");
+
+let caminhoTreino = null;
+
+function mostrarMensagem(mensagem) {
+  containerExercicios.innerHTML = "";
+  const texto = document.createElement("p");
+  texto.textContent = mensagem;
+  containerExercicios.appendChild(texto);
+}
+
+async function carregarDetalhes(usuario) {
+  if (!idTreino) {
+    mostrarMensagem("Nenhum treino foi selecionado.");
+    btnExcluir.disabled = true;
+    return;
+  }
+
+  try {
+    caminhoTreino = ref(
+      database,
+      `usuarios/${usuario.uid}/treinos/${idTreino}`
+    );
+
+    const resultado = await get(caminhoTreino);
+
+    if (!resultado.exists()) {
+      mostrarMensagem("Esse treino não foi encontrado.");
+      btnExcluir.disabled = true;
+      return;
+    }
+
+    const treino = resultado.val();
+
+    tituloTreino.textContent = treino.titulo;
+    diaSelecionado.textContent = treino.diaSemana;
+
+    containerExercicios.innerHTML = "";
+
+    const grupo = document.createElement("article");
+    grupo.className = "grupo-muscular";
+
+    const tituloGrupo = document.createElement("h2");
+    tituloGrupo.textContent = "Exercícios";
+
+    const lista = document.createElement("ul");
+    lista.className = "lista-exercicios";
+
+    treino.exercicios.forEach((exercicio) => {
+      const item = document.createElement("li");
+
+      if (typeof exercicio === "string") {
+        item.textContent = exercicio;
+      } else {
+        const nome = document.createElement("span");
+        nome.textContent = exercicio.nome;
+
+        const detalhes = document.createElement("strong");
+
+        let informacoes = `${exercicio.carga} kg`;
+
+        if (exercicio.repeticoes !== undefined) {
+          informacoes += ` — ${exercicio.repeticoes} repetições`;
         }
-    };
 
-    const btnDropdown = document.getElementById("btn-dropdown-dia");
-    const menuDias = document.getElementById("menu-dias");
-    const diaSelecionado = document.getElementById("dia-selecionado");
-    const cardFicha = document.getElementById("card-ficha");
-    const containerGrupos = document.getElementById("conteudo-grupos-musculares");
+        detalhes.textContent = informacoes;
 
-    function carregarFichaDia(chaveDia) {
-        const ficha = fichasPorDia[chaveDia] || fichasPorDia.seg;
-        if (diaSelecionado) {
-            diaSelecionado.textContent = ficha.titulo;
-        }
-        if (containerGrupos) {
-            containerGrupos.innerHTML = ficha.grupos.map((grupo) => `
-                <article class="grupo-muscular">
-                    <h2>${grupo.nome}</h2>
-                    <ul class="lista-exercicios">
-                        ${grupo.exercicios.map(([nome, carga]) => `<li><span>${nome}</span> <strong>${carga}</strong></li>`).join("")}
-                    </ul>
-                </article>
-            `).join("");
-        }
-    }
+        item.append(nome, detalhes);
+      }
 
-    const params = new URLSearchParams(window.location.search);
-    const diaUrl = params.get("dia");
-    if (diaUrl && fichasPorDia[diaUrl]) {
-        carregarFichaDia(diaUrl);
-    }
+      lista.appendChild(item);
+    });
 
-    if (btnDropdown && menuDias) {
-        btnDropdown.addEventListener("click", (event) => {
-            event.stopPropagation();
-            const aberto = menuDias.classList.toggle("aberto");
-            btnDropdown.setAttribute("aria-expanded", String(aberto));
-        });
+    grupo.append(tituloGrupo, lista);
+    containerExercicios.appendChild(grupo);
 
-        document.addEventListener("click", (event) => {
-            if (!menuDias.contains(event.target) && event.target !== btnDropdown) {
-                menuDias.classList.remove("aberto");
-                btnDropdown.setAttribute("aria-expanded", "false");
-            }
-        });
+  } catch (erro) {
+    console.error("Erro ao carregar detalhes do treino:", erro);
+    mostrarMensagem("Não foi possível carregar os detalhes do treino.");
+  }
+}
 
-        menuDias.querySelectorAll(".opcao-dia").forEach((opcao) => {
-            opcao.addEventListener("click", () => {
-                carregarFichaDia(opcao.dataset.chave);
-                menuDias.classList.remove("aberto");
-                btnDropdown.setAttribute("aria-expanded", "false");
+btnExcluir.addEventListener("click", async () => {
+  if (!caminhoTreino) {
+    return;
+  }
 
-                if (cardFicha) {
-                    cardFicha.classList.remove("destaque-animado");
-                    void cardFicha.offsetWidth;
-                    cardFicha.classList.add("destaque-animado");
-                }
-            });
-        });
-    }
+  const confirmar = confirm("Deseja realmente excluir este treino?");
 
-    const btnEditar = document.getElementById("btn-editar-ficha");
-    if (btnEditar && cardFicha) {
-        btnEditar.addEventListener("click", () => {
-            cardFicha.classList.remove("destaque-animado");
-            void cardFicha.offsetWidth;
-            cardFicha.classList.add("destaque-animado");
-        });
-    }
+  if (!confirmar) {
+    return;
+  }
 
-    const btnExcluirFicha = document.getElementById("btn-excluir-ficha");
-    if (btnExcluirFicha && cardFicha) {
-        btnExcluirFicha.addEventListener("click", () => {
-            if (confirm("Deseja realmente excluir este treino da ficha?")) {
-                cardFicha.remove();
-            }
-        });
-    }
+  try {
+    await remove(caminhoTreino);
+
+    alert("Treino excluído com sucesso!");
+    window.location.href = "treinos.html";
+
+  } catch (erro) {
+    console.error("Erro ao excluir treino:", erro);
+    alert("Não foi possível excluir o treino.");
+  }
+});
+
+onAuthStateChanged(auth, (usuario) => {
+  if (usuario) {
+    carregarDetalhes(usuario);
+  } else {
+    window.location.href = "login.html";
+  }
 });
