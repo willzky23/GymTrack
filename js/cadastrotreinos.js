@@ -1,4 +1,3 @@
-
 import { database, auth } from "../firebase.js";
 
 import {
@@ -12,7 +11,6 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-// Elementos do formulário
 const formCriarTreino = document.getElementById("form-criar-treino");
 const inputNomeTreino = document.getElementById("nome-treino");
 const selectDiaTreino = document.getElementById("dia-treino");
@@ -26,7 +24,6 @@ const sucessoCriarTreino = document.getElementById("sucesso-criar-treino");
 
 let contadorExercicios = 1;
 
-// Aguarda a identificação do usuário autenticado
 function obterUsuario() {
   return new Promise((resolve) => {
     const cancelarObservacao = onAuthStateChanged(auth, (usuario) => {
@@ -36,7 +33,6 @@ function obterUsuario() {
   });
 }
 
-// Eventos dos campos
 function marcarEventosCampo(campo) {
   campo.addEventListener("blur", () => {
     campo.classList.add("campo-tocado");
@@ -51,7 +47,6 @@ function marcarEventosCampo(campo) {
 
 listaCamposExercicio.querySelectorAll("input").forEach(marcarEventosCampo);
 
-// Adiciona nova linha de exercício, carga e repetições
 btnAddExercicio.addEventListener("click", () => {
   contadorExercicios += 1;
 
@@ -60,7 +55,6 @@ btnAddExercicio.addEventListener("click", () => {
   const row = document.createElement("div");
   row.className = "exercicio-row";
 
-  // Campo exercício
   const grupoExercicio = document.createElement("div");
   grupoExercicio.className = "form-group";
 
@@ -83,7 +77,6 @@ btnAddExercicio.addEventListener("click", () => {
 
   grupoExercicio.append(labelEx, inputEx, erroEx);
 
-  // Campo carga
   const grupoCarga = document.createElement("div");
   grupoCarga.className = "form-group carga-group";
 
@@ -107,7 +100,6 @@ btnAddExercicio.addEventListener("click", () => {
 
   grupoCarga.append(labelCarga, inputCarga, erroCarga);
 
-  // Campo repetições
   const grupoRepeticoes = document.createElement("div");
   grupoRepeticoes.className = "form-group repeticoes-group";
 
@@ -135,7 +127,6 @@ btnAddExercicio.addEventListener("click", () => {
     erroRepeticoes
   );
 
-  // Junta os três campos na mesma linha
   row.append(grupoExercicio, grupoCarga, grupoRepeticoes);
 
   listaCamposExercicio.appendChild(row);
@@ -147,7 +138,6 @@ btnAddExercicio.addEventListener("click", () => {
   inputEx.focus();
 });
 
-// Confirmação antes de limpar os campos
 formCriarTreino.addEventListener("reset", (event) => {
   const confirmar = confirm(
     "Deseja realmente limpar os campos do formulário?"
@@ -164,7 +154,6 @@ formCriarTreino.addEventListener("reset", (event) => {
     el.classList.remove("input-invalid", "campo-tocado");
   });
 
-  // Restaura a quantidade inicial de exercícios
   listaCamposExercicio.innerHTML = `
     <div class="exercicio-row">
 
@@ -220,7 +209,6 @@ formCriarTreino.addEventListener("reset", (event) => {
   listaCamposExercicio.querySelectorAll("input").forEach(marcarEventosCampo);
 });
 
-// Limpa as mensagens de erro
 function limparMensagens() {
   erroNomeTreino.textContent = "";
   erroDiaTreino.textContent = "";
@@ -236,7 +224,6 @@ function limparMensagens() {
   });
 }
 
-// Envia o treino para o Realtime Database
 formCriarTreino.addEventListener("submit", async (event) => {
   event.preventDefault();
   limparMensagens();
@@ -246,7 +233,6 @@ formCriarTreino.addEventListener("submit", async (event) => {
   const nomeTreino = inputNomeTreino.value.trim();
   const diaTreino = selectDiaTreino.value.trim();
 
-  // Validação do nome
   if (nomeTreino.length < 3) {
     erroNomeTreino.textContent =
       "Digite o nome do treino (mínimo 3 caracteres).";
@@ -255,7 +241,6 @@ formCriarTreino.addEventListener("submit", async (event) => {
     valido = false;
   }
 
-  // Validação do dia
   if (!diaTreino) {
     erroDiaTreino.textContent = "Selecione o dia do treino.";
 
@@ -263,7 +248,6 @@ formCriarTreino.addEventListener("submit", async (event) => {
     valido = false;
   }
 
-  // Validação dos exercícios
   const linhas = Array.from(
     listaCamposExercicio.querySelectorAll(".exercicio-row")
   );
@@ -283,14 +267,12 @@ formCriarTreino.addEventListener("submit", async (event) => {
     const cargaNum = Number(inputCarga.value);
     const repeticoesNum = Number(inputRepeticoes.value);
 
-    // Validação do nome do exercício
     if (nomeEx.length < 2) {
       spanEx.textContent = "Informe o exercício.";
       inputEx.classList.add("input-invalid");
       valido = false;
     }
 
-    // Validação da carga
     if (
       inputCarga.value.trim() === "" ||
       !Number.isFinite(cargaNum) ||
@@ -302,7 +284,6 @@ formCriarTreino.addEventListener("submit", async (event) => {
       valido = false;
     }
 
-    // Validação das repetições
     if (
       inputRepeticoes.value.trim() === "" ||
       !Number.isInteger(repeticoesNum) ||
@@ -316,7 +297,6 @@ formCriarTreino.addEventListener("submit", async (event) => {
       valido = false;
     }
 
-    // Adiciona o exercício se todos os seus campos forem válidos
     if (
       nomeEx.length >= 2 &&
       Number.isFinite(cargaNum) &&
@@ -342,7 +322,6 @@ formCriarTreino.addEventListener("submit", async (event) => {
   }
 
   try {
-    // Verifica quem está autenticado
     const usuario = await obterUsuario();
 
     if (!usuario) {
@@ -352,16 +331,13 @@ formCriarTreino.addEventListener("submit", async (event) => {
       return;
     }
 
-    // Caminho exclusivo do usuário no Realtime Database
     const treinosRef = ref(
       database,
       `usuarios/${usuario.uid}/treinos`
     );
 
-    // Cria um identificador único para o treino
     const novoTreinoRef = push(treinosRef);
 
-    // Salva os dados
     await set(novoTreinoRef, {
       titulo: nomeTreino,
       diaSemana: diaTreino,

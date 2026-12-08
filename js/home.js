@@ -1,4 +1,3 @@
-
 import { database, auth } from "../firebase.js";
 
 import {

@@ -83,7 +83,6 @@ async function carregarTreinos(usuario) {
   }
 }
 
-// Mostra os detalhes do treino
 function abrirDetalhes(treino) {
   detalhesTitulo.textContent = treino.titulo;
   detalhesDia.textContent = treino.diaSemana;
@@ -105,7 +104,6 @@ function abrirDetalhes(treino) {
   modalDetalhes.hidden = false;
 }
 
-// Fecha o modal
 btnFecharDetalhes.addEventListener("click", () => {
   modalDetalhes.hidden = true;
 });
@@ -116,7 +114,6 @@ modalDetalhes.addEventListener("click", (event) => {
   }
 });
 
-// Verifica o usuário e carrega os treinos
 onAuthStateChanged(auth, (usuario) => {
   if (usuario) {
     carregarTreinos(usuario);
