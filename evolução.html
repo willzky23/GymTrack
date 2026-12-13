@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymTrack — Minha Evolução</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/evolucao.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <header class="top-header">
+        <div>
+            <h1>Minha evolução</h1>
+            <p class="header-subtitle">Acompanhe seu desenvolvimento.</p>
+        </div>
+
+        <div class="profile-menu-wrapper">
+            <button type="button" id="btn-perfil" class="profile-btn"
+                aria-label="Abrir menu do perfil"
+                aria-expanded="false">
+                <svg width="28" height="28" viewBox="0 0 24 24"
+                    fill="currentColor" aria-hidden="true">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+
+            <ul id="dropdown-perfil" class="profile-dropdown" hidden>
+                <li><a href="perfil.html">Configurações da conta</a></li>
+                <li><a href="sobre.html">Sobre o GymTrack</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="dashboard-section">
+            <h2 class="section-label">Resumo do peso</h2>
+
+            <div class="summary-grid">
+
+                <article class="card card-green">
+                    <p class="card-description">Peso atual</p>
+                    <p class="summary-value" id="peso-atual">-- KG</p>
+                    <span class="summary-detail" id="data-ultimo-peso">
+                        Nenhum registro
+                    </span>
+                </article>
+
+                <article class="card card-green">
+                    <p class="card-description">Peso inicial</p>
+                    <p class="summary-value" id="peso-inicial">-- KG</p>
+                    <span class="summary-detail">Primeiro registro</span>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2 class="section-label">Evolução do peso</h2>
+
+            <div class="card card-blue">
+
+                <div class="chart-header">
+                    <div>
+                        <p class="card-description">Histórico corporal</p>
+                        <h3 id="variacao-peso">Aguardando registros</h3>
+                    </div>
+                </div>
+
+                <div class="filter-periodo">
+                    <button class="periodo-btn active" data-periodo="7">7D</button>
+                    <button class="periodo-btn" data-periodo="30">30D</button>
+                    <button class="periodo-btn" data-periodo="90">3M</button>
+                    <button class="periodo-btn" data-periodo="180">6M</button>
+                    <button class="periodo-btn" data-periodo="365">1A</button>
+                    <button class="periodo-btn" data-periodo="all">Tudo</button>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="grafico-peso"></canvas>
+                    <p id="grafico-vazio" class="empty-message" hidden>
+                        Registre seu peso para começar a visualizar sua evolução.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2 class="section-label">Registrar peso</h2>
+
+            <div class="card card-green">
+                <p class="card-description">
+                    Registre seu peso atual para atualizar seu histórico.
+                </p>
+
+                <form id="form-novo-peso" novalidate>
+
+                    <div class="form-group">
+                        <label for="input-novo-peso">Peso atual (KG)</label>
+
+                        <input
+                            type="number"
+                            id="input-novo-peso"
+                            name="peso"
+                            step="0.1"
+                            min="20"
+                            max="350"
+                            placeholder="Ex: 81.2"
+                            required
+                        >
+
+                        <span class="error-msg" id="erro-peso"></span>
+                    </div>
+
+                    <p id="mensagem-peso" aria-live="polite"></p>
+
+                    <button type="submit" class="btn btn-primary btn-full"
+                        id="btn-salvar-peso">
+                        Salvar peso
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2 class="section-label">Histórico de registros</h2>
+
+            <div class="card card-green">
+                <div id="lista-historico">
+                    <p class="empty-message">
+                        Carregando histórico...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bottom-footer">
+        <nav aria-label="Navegação principal do sistema">
+            <ul class="nav-list">
+
+                <li>
+                    <a href="index.html" class="nav-item" aria-label="Início">
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="treinos.html" class="nav-item" aria-label="Meus Treinos">
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
+                        </svg>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="evolucao.html" class="nav-item"
+                        aria-current="page" aria-label="Gráficos e Evolução">
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                        </svg>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="perfil.html" class="nav-item"
+                        aria-label="Configurações Gerais">
+                        <svg width="24" height="24" viewBox="0 0 24 24"
+                            fill="currentColor">
+                            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                        </svg>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/evolucao.js"></script>
+
+</body>
+</html>
