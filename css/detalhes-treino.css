@@ -212,7 +212,7 @@ body {
 }
 
 .btn-editar {
-  background-color: var(--verde-secundario);
+  background-color: var(--cinza-claro);
   color: var(--texto-nav);
 }
 

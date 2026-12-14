@@ -11,11 +11,21 @@ const diaSelecionado = document.getElementById("dia-selecionado");
 const tituloTreino = document.getElementById("titulo-treino");
 const containerExercicios = document.getElementById("conteudo-grupos-musculares");
 const btnExcluir = document.getElementById("btn-excluir-ficha");
+const btnEditar = document.getElementById("btn-editar-ficha");
 
 const parametros = new URLSearchParams(window.location.search);
 const idTreino = parametros.get("id");
 
 let caminhoTreino = null;
+
+btnEditar.addEventListener("click", () => {
+  if (!idTreino) {
+    alert("Nenhum treino foi selecionado.");
+    return;
+  }
+
+  window.location.href = `editartreino.html?id=${encodeURIComponent(idTreino)}`;
+});
 
 function mostrarMensagem(mensagem) {
   containerExercicios.innerHTML = "";

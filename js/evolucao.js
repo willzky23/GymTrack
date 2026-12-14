@@ -23,6 +23,13 @@ const graficoVazio = document.getElementById("grafico-vazio");
 
 const botoesPeriodo = document.querySelectorAll(".periodo-btn");
 
+const listaHistoricoTreinos = document.getElementById(
+    "lista-historico-treinos"
+);
+
+const btnPerfil = document.getElementById("btn-perfil");
+const dropdownPerfil = document.getElementById("dropdown-perfil");
+
 const META_PESO = 90;
 
 let usuarioAtual = null;
@@ -155,6 +162,115 @@ function atualizarHistorico() {
         item.append(data, peso);
 
         listaHistorico.appendChild(item);
+    });
+}
+
+function criarListaExercicios(exercicios) {
+    const lista = document.createElement("ul");
+
+    exercicios.forEach(exercicio => {
+        const item = document.createElement("li");
+
+        if (typeof exercicio === "string") {
+            item.textContent = exercicio;
+        } else {
+            const nome = document.createElement("strong");
+            nome.textContent = exercicio.nome;
+
+            const listaSeries = document.createElement("ul");
+
+            exercicio.series?.forEach((serie, indice) => {
+                const linha = document.createElement("li");
+
+                linha.textContent =
+                    `${indice + 1} série — ${serie.carga} kg — ` +
+                    `${serie.repeticoes} repetições`;
+
+                listaSeries.appendChild(linha);
+            });
+
+            item.append(nome, listaSeries);
+        }
+
+        lista.appendChild(item);
+    });
+
+    return lista;
+}
+
+function carregarHistoricoTreinos(usuario) {
+    const caminho = ref(
+        database,
+        `usuarios/${usuario.uid}/historico`
+    );
+
+    onValue(caminho, (snapshot) => {
+        listaHistoricoTreinos.innerHTML = "";
+
+        if (!snapshot.exists()) {
+            listaHistoricoTreinos.innerHTML = `
+                <p class="empty-message">
+                    Você ainda não possui alterações nos treinos.
+                </p>
+            `;
+            return;
+        }
+
+        const registros = Object.values(snapshot.val());
+
+        registros.sort((a, b) =>
+            Number(b.dataAlteracao || 0) -
+            Number(a.dataAlteracao || 0)
+        );
+
+        registros.forEach(registro => {
+            const card = document.createElement("article");
+            card.className = "historico-treino-item";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = registro.tituloTreino;
+
+            const data = document.createElement("p");
+            data.textContent = registro.dataAlteracao
+                ? new Date(Number(registro.dataAlteracao))
+                    .toLocaleString("pt-BR")
+                : "Data não disponível";
+
+            const tituloAnterior = document.createElement("h4");
+            tituloAnterior.textContent = "Antes da alteração";
+
+            const exerciciosAnteriores =
+                registro.exerciciosAnteriores ||
+                registro.exercicios ||
+                [];
+
+            card.append(
+                titulo,
+                data,
+                tituloAnterior,
+                criarListaExercicios(exerciciosAnteriores)
+            );
+
+            if (registro.exerciciosAtualizados) {
+                const tituloNovo = document.createElement("h4");
+                tituloNovo.textContent = "Depois da alteração";
+
+                card.append(
+                    tituloNovo,
+                    criarListaExercicios(
+                        registro.exerciciosAtualizados
+                    )
+                );
+            }
+
+            listaHistoricoTreinos.appendChild(card);
+        });
+
+    }, (erro) => {
+        console.error("Erro ao carregar histórico dos treinos:", erro);
+
+        listaHistoricoTreinos.textContent =
+            "Não foi possível carregar o histórico dos treinos.";
     });
 }
 
@@ -395,4 +511,5 @@ onAuthStateChanged(auth, (usuario) => {
     usuarioAtual = usuario;
 
     carregarPesos(usuario);
+    carregarHistoricoTreinos(usuario);
 });
