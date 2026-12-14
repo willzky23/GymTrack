@@ -12,13 +12,94 @@ const inputNomeTreino = document.getElementById("nome-treino");
 const selectDiaTreino = document.getElementById("dia-treino");
 const listaCamposExercicio = document.getElementById("lista-campos-exercicio");
 const btnAddExercicio = document.getElementById("btn-add-exercicio");
-
 const erroNomeTreino = document.getElementById("erro-nome-treino");
 const erroDiaTreino = document.getElementById("erro-dia-treino");
 const mensagemStatus = document.getElementById("mensagem");
 const sucessoCriarTreino = document.getElementById("sucesso-criar-treino");
 
 let contadorExercicios = 1;
+
+function criarSerie() {
+  const serie = document.createElement("div");
+
+  serie.className = "serie-row";
+  serie.dataset.serie = "";
+
+  serie.innerHTML = `
+    <div class="form-group">
+      <label>Tipo de série</label>
+
+      <select name="tipo-serie[]" data-tipo-serie required>
+        <option value="aquecimento">Aquecimento</option>
+        <option value="preparatoria">Preparatória</option>
+        <option value="valida" selected>Válida</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Carga (kg)</label>
+
+      <input type="number" name="carga[]" data-carga
+        placeholder="40" min="0" max="999"
+        step="0.5" required>
+
+      <span class="error-msg erro-carga-item" aria-live="polite"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Repetições</label>
+
+      <input type="number" name="repeticoes[]" data-repeticoes
+        placeholder="12" min="1" max="999"
+        step="1" required>
+
+      <span class="error-msg erro-repeticoes-item" aria-live="polite"></span>
+    </div>
+
+    <button type="button" class="btn-remover-serie"
+      aria-label="Remover série" title="Remover série">
+      ×
+    </button>
+  `;
+
+  serie.querySelectorAll("input, select").forEach(marcarEventosCampo);
+  return serie;
+}
+
+function criarExercicio(indice) {
+  const card = document.createElement("div");
+
+  card.className = "exercicio-card";
+  card.dataset.exercicio = "";
+
+  card.innerHTML = `
+    <div class="form-group">
+      <label for="exercicio-${indice}">Exercício</label>
+
+      <input type="text" id="exercicio-${indice}"
+        name="exercicio[]" placeholder="Ex: Supino reto"
+        minlength="2" maxlength="50" required>
+
+      <span class="error-msg erro-exercicio-item"
+        aria-live="polite"></span>
+    </div>
+
+    <div class="series-container" data-series-container></div>
+
+    <button type="button" class="btn-add-serie">
+      + Adicionar série
+    </button>
+  `;
+
+  const containerSeries = card.querySelector("[data-series-container]");
+  containerSeries.appendChild(criarSerie());
+
+  marcarEventosCampo(
+    card.querySelector('input[name="exercicio[]"]')
+  );
+
+  return card;
+}
 
 function obterUsuario() {
   return new Promise((resolve) => {
@@ -37,173 +118,54 @@ function marcarEventosCampo(campo) {
   campo.addEventListener("input", () => {
     campo.classList.remove("input-invalid");
   });
+
+  campo.addEventListener("change", () => {
+    campo.classList.remove("input-invalid");
+  });
 }
 
 [inputNomeTreino, selectDiaTreino].forEach(marcarEventosCampo);
 
-listaCamposExercicio.querySelectorAll("input").forEach(marcarEventosCampo);
+listaCamposExercicio
+  .querySelectorAll("input, select")
+  .forEach(marcarEventosCampo);
 
 btnAddExercicio.addEventListener("click", () => {
-  contadorExercicios += 1;
+  contadorExercicios++;
 
-  const indice = contadorExercicios;
+  const novoExercicio = criarExercicio(contadorExercicios);
+  listaCamposExercicio.appendChild(novoExercicio);
 
-  const row = document.createElement("div");
-  row.className = "exercicio-row";
-
-  const grupoExercicio = document.createElement("div");
-  grupoExercicio.className = "form-group";
-
-  const labelEx = document.createElement("label");
-  labelEx.htmlFor = `exercicio-${indice}`;
-  labelEx.textContent = "Exercício";
-
-  const inputEx = document.createElement("input");
-  inputEx.type = "text";
-  inputEx.id = `exercicio-${indice}`;
-  inputEx.name = "exercicio[]";
-  inputEx.placeholder = "Ex: Supino inclinado";
-  inputEx.minLength = 2;
-  inputEx.maxLength = 50;
-  inputEx.required = true;
-
-  const erroEx = document.createElement("span");
-  erroEx.className = "error-msg erro-exercicio-item";
-  erroEx.setAttribute("aria-live", "polite");
-
-  grupoExercicio.append(labelEx, inputEx, erroEx);
-
-  const grupoCarga = document.createElement("div");
-  grupoCarga.className = "form-group carga-group";
-
-  const labelCarga = document.createElement("label");
-  labelCarga.htmlFor = `carga-${indice}`;
-  labelCarga.textContent = "Carga (kg)";
-
-  const inputCarga = document.createElement("input");
-  inputCarga.type = "number";
-  inputCarga.id = `carga-${indice}`;
-  inputCarga.name = "carga[]";
-  inputCarga.placeholder = "40";
-  inputCarga.min = "1";
-  inputCarga.max = "999";
-  inputCarga.step = "0.5";
-  inputCarga.required = true;
-
-  const erroCarga = document.createElement("span");
-  erroCarga.className = "error-msg erro-carga-item";
-  erroCarga.setAttribute("aria-live", "polite");
-
-  grupoCarga.append(labelCarga, inputCarga, erroCarga);
-
-  const grupoRepeticoes = document.createElement("div");
-  grupoRepeticoes.className = "form-group repeticoes-group";
-
-  const labelRepeticoes = document.createElement("label");
-  labelRepeticoes.htmlFor = `repeticoes-${indice}`;
-  labelRepeticoes.textContent = "Repetições";
-
-  const inputRepeticoes = document.createElement("input");
-  inputRepeticoes.type = "number";
-  inputRepeticoes.id = `repeticoes-${indice}`;
-  inputRepeticoes.name = "repeticoes[]";
-  inputRepeticoes.placeholder = "12";
-  inputRepeticoes.min = "1";
-  inputRepeticoes.max = "999";
-  inputRepeticoes.step = "1";
-  inputRepeticoes.required = true;
-
-  const erroRepeticoes = document.createElement("span");
-  erroRepeticoes.className = "error-msg erro-repeticoes-item";
-  erroRepeticoes.setAttribute("aria-live", "polite");
-
-  grupoRepeticoes.append(
-    labelRepeticoes,
-    inputRepeticoes,
-    erroRepeticoes
-  );
-
-  row.append(grupoExercicio, grupoCarga, grupoRepeticoes);
-
-  listaCamposExercicio.appendChild(row);
-
-  marcarEventosCampo(inputEx);
-  marcarEventosCampo(inputCarga);
-  marcarEventosCampo(inputRepeticoes);
-
-  inputEx.focus();
+  novoExercicio
+    .querySelector('input[name="exercicio[]"]')
+    .focus();
 });
 
-formCriarTreino.addEventListener("reset", (event) => {
-  const confirmar = confirm(
-    "Deseja realmente limpar os campos do formulário?"
-  );
+listaCamposExercicio.addEventListener("click", (event) => {
+  const botaoAdicionar = event.target.closest(".btn-add-serie");
+  const botaoRemover = event.target.closest(".btn-remover-serie");
 
-  if (!confirmar) {
-    event.preventDefault();
-    return;
+  if (botaoAdicionar) {
+    const exercicio = botaoAdicionar.closest("[data-exercicio]");
+    const container = exercicio.querySelector("[data-series-container]");
+    container.appendChild(criarSerie());
   }
 
-  limparMensagens();
 
-  formCriarTreino.querySelectorAll("input, select").forEach((el) => {
-    el.classList.remove("input-invalid", "campo-tocado");
-  });
+  if (botaoRemover) {
+    const serie = botaoRemover.closest("[data-serie]");
+    const container = serie.parentElement;
+    const quantidadeSeries = container.querySelectorAll("[data-serie]").length;
 
-  listaCamposExercicio.innerHTML = `
-    <div class="exercicio-row">
+    if (quantidadeSeries > 1) {
+      serie.remove();
+    } else {
+      alert("Cada exercício precisa ter pelo menos uma série.");
+    }
+  }
 
-      <div class="form-group">
-        <label for="exercicio-1">Exercício</label>
-        <input
-          type="text"
-          id="exercicio-1"
-          name="exercicio[]"
-          placeholder="Ex: Supino reto"
-          minlength="2"
-          maxlength="50"
-          required
-        >
-        <span class="error-msg erro-exercicio-item" aria-live="polite"></span>
-      </div>
-
-      <div class="form-group carga-group">
-        <label for="carga-1">Carga (kg)</label>
-        <input
-          type="number"
-          id="carga-1"
-          name="carga[]"
-          placeholder="40"
-          min="1"
-          max="999"
-          step="0.5"
-          required
-        >
-        <span class="error-msg erro-carga-item" aria-live="polite"></span>
-      </div>
-
-      <div class="form-group repeticoes-group">
-        <label for="repeticoes-1">Repetições</label>
-        <input
-          type="number"
-          id="repeticoes-1"
-          name="repeticoes[]"
-          placeholder="12"
-          min="1"
-          max="999"
-          step="1"
-          required
-        >
-        <span class="error-msg erro-repeticoes-item" aria-live="polite"></span>
-      </div>
-
-    </div>
-  `;
-
-  contadorExercicios = 1;
-
-  listaCamposExercicio.querySelectorAll("input").forEach(marcarEventosCampo);
 });
+
 
 function limparMensagens() {
   erroNomeTreino.textContent = "";
@@ -225,92 +187,116 @@ formCriarTreino.addEventListener("submit", async (event) => {
   limparMensagens();
 
   let valido = true;
-
   const nomeTreino = inputNomeTreino.value.trim();
   const diaTreino = selectDiaTreino.value.trim();
 
-  if (nomeTreino.length < 3) {
+if (nomeTreino.length < 3) {
     erroNomeTreino.textContent =
       "Digite o nome do treino (mínimo 3 caracteres).";
-
     inputNomeTreino.classList.add("input-invalid");
+
     valido = false;
   }
 
-  if (!diaTreino) {
+if (!diaTreino) {
     erroDiaTreino.textContent = "Selecione o dia do treino.";
-
     selectDiaTreino.classList.add("input-invalid");
+
     valido = false;
   }
 
-  const linhas = Array.from(
-    listaCamposExercicio.querySelectorAll(".exercicio-row")
+  const cards = Array.from(
+    listaCamposExercicio.querySelectorAll("[data-exercicio]")
   );
 
   const exercicios = [];
 
-  linhas.forEach((linha) => {
-    const inputEx = linha.querySelector('input[name="exercicio[]"]');
-    const inputCarga = linha.querySelector('input[name="carga[]"]');
-    const inputRepeticoes = linha.querySelector('input[name="repeticoes[]"]');
-
-    const spanEx = linha.querySelector(".erro-exercicio-item");
-    const spanCarga = linha.querySelector(".erro-carga-item");
-    const spanRepeticoes = linha.querySelector(".erro-repeticoes-item");
-
+  cards.forEach((card) => {
+    const inputEx = card.querySelector('input[name="exercicio[]"]');
     const nomeEx = inputEx.value.trim();
-    const cargaNum = Number(inputCarga.value);
-    const repeticoesNum = Number(inputRepeticoes.value);
+    const spanEx = card.querySelector(".erro-exercicio-item");
 
     if (nomeEx.length < 2) {
       spanEx.textContent = "Informe o exercício.";
       inputEx.classList.add("input-invalid");
+
       valido = false;
     }
 
-    if (
-      inputCarga.value.trim() === "" ||
-      !Number.isFinite(cargaNum) ||
-      cargaNum <= 0 ||
-      cargaNum > 999
-    ) {
-      spanCarga.textContent = "Informe uma carga válida.";
-      inputCarga.classList.add("input-invalid");
-      valido = false;
-    }
+    const linhasSeries = Array.from(
+      card.querySelectorAll("[data-serie]")
+    );
 
-    if (
-      inputRepeticoes.value.trim() === "" ||
-      !Number.isInteger(repeticoesNum) ||
-      repeticoesNum <= 0 ||
-      repeticoesNum > 999
-    ) {
-      spanRepeticoes.textContent =
-        "Informe uma quantidade válida de repetições.";
+    const series = [];
 
-      inputRepeticoes.classList.add("input-invalid");
-      valido = false;
-    }
+    linhasSeries.forEach((linha) => {
+      const tipo = linha.querySelector("[data-tipo-serie]");
+      const carga = linha.querySelector("[data-carga]");
+      const repeticoes = linha.querySelector("[data-repeticoes]");
+      const erroCarga = linha.querySelector(".erro-carga-item");
+      const erroRepeticoes = linha.querySelector(".erro-repeticoes-item");
+      const cargaNum = Number(carga.value);
+      const repeticoesNum = Number(repeticoes.value);
+
+      let serieValida = true;
+
+      if (
+        carga.value.trim() === "" ||
+        !Number.isFinite(cargaNum) ||
+        cargaNum < 0 ||
+        cargaNum > 999
+      ) {
+        erroCarga.textContent = "Informe uma carga válida.";
+
+        carga.classList.add("input-invalid");
+
+        valido = false;
+        serieValida = false;
+      }
+
+      if (
+        repeticoes.value.trim() === "" ||
+        !Number.isInteger(repeticoesNum) ||
+        repeticoesNum < 1 ||
+        repeticoesNum > 999
+      ) {
+        erroRepeticoes.textContent =
+          "Informe uma quantidade válida de repetições.";
+
+        repeticoes.classList.add("input-invalid");
+
+        valido = false;
+        serieValida = false;
+      }
+
+
+    if (serieValida) {
+      series.push({
+      tipo: tipo.value,
+      carga: cargaNum,
+      repeticoes: repeticoesNum
+    });
+  }
+});
 
     if (
       nomeEx.length >= 2 &&
-      Number.isFinite(cargaNum) &&
-      cargaNum > 0 &&
-      cargaNum <= 999 &&
-      Number.isInteger(repeticoesNum) &&
-      repeticoesNum > 0 &&
-      repeticoesNum <= 999
+      series.length === linhasSeries.length &&
+      series.length > 0
     ) {
       exercicios.push({
         nome: nomeEx,
-        carga: cargaNum,
-        repeticoes: repeticoesNum
+        series: series
       });
     }
+
   });
 
-  if (!valido || exercicios.length === 0) {
+  if (
+    !valido ||
+    exercicios.length !== cards.length ||
+    cards.length === 0
+  ) {
     mensagemStatus.textContent =
       "Corrija os campos destacados antes de continuar.";
 
@@ -350,8 +336,33 @@ formCriarTreino.addEventListener("submit", async (event) => {
 
   } catch (erro) {
     console.error("Erro ao salvar no Realtime Database:", erro);
-
     mensagemStatus.textContent =
       "Não foi possível salvar o treino. Verifique sua conexão, autenticação e regras do Realtime Database.";
+
   }
+
+});
+
+formCriarTreino.addEventListener("reset", (event) => {
+
+  const confirmar = confirm(
+    "Deseja realmente limpar os campos do formulário?"
+  );
+
+  if (!confirmar) {
+    event.preventDefault();
+    return;
+  }
+
+  limparMensagens();
+
+  formCriarTreino.querySelectorAll("input, select").forEach((el) => {
+    el.classList.remove("input-invalid", "campo-tocado");
+  });
+
+  listaCamposExercicio.innerHTML = "";
+
+  contadorExercicios = 1;
+  listaCamposExercicio.appendChild(criarExercicio(1));
+
 });

@@ -62,29 +62,35 @@ async function carregarDetalhes(usuario) {
     lista.className = "lista-exercicios";
 
     treino.exercicios.forEach((exercicio) => {
-      const item = document.createElement("li");
+    const item = document.createElement("li");
 
-      if (typeof exercicio === "string") {
-        item.textContent = exercicio;
-      } else {
-        const nome = document.createElement("span");
-        nome.textContent = exercicio.nome;
+    if (typeof exercicio === "string") {
+      item.textContent = exercicio;
+    } else {
+      const nome = document.createElement("span");
+      nome.textContent = exercicio.nome;
 
-        const detalhes = document.createElement("strong");
+      const listaSeries = document.createElement("ul");
+      listaSeries.className = "lista-series";
 
-        let informacoes = `${exercicio.carga} kg`;
+      exercicio.series?.forEach((serie, indice) => {
+        const linhaSerie = document.createElement("li");
 
-        if (exercicio.repeticoes !== undefined) {
-          informacoes += ` — ${exercicio.repeticoes} repetições`;
-        }
+        const tipoSerie = serie.tipo.charAt(0).toUpperCase() +
+          serie.tipo.slice(1);
 
-        detalhes.textContent = informacoes;
+        linhaSerie.textContent =
+          `${indice + 1} série — ${tipoSerie} — ` +
+          `${serie.carga} kg — ${serie.repeticoes} repetições`;
 
-        item.append(nome, detalhes);
-      }
+        listaSeries.appendChild(linhaSerie);
+      });
 
-      lista.appendChild(item);
-    });
+      item.append(nome, listaSeries);
+    }
+
+    lista.appendChild(item);
+  });
 
     grupo.append(tituloGrupo, lista);
     containerExercicios.appendChild(grupo);

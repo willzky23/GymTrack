@@ -47,17 +47,19 @@ async function carregarTreinos(usuario) {
       lista.className = "exercicios-lista";
 
       treino.exercicios.forEach((exercicio) => {
-        const item = document.createElement("li");
+      const item = document.createElement("li");
 
-        if (typeof exercicio === "string") {
-          item.textContent = exercicio;
-        } else {
-          item.textContent =
-            `${exercicio.nome} — ${exercicio.carga} kg — ${exercicio.repeticoes} repetições`;
-        }
+      if (typeof exercicio === "string") {
+        item.textContent = exercicio;
+      } else {
+        const quantidadeSeries = exercicio.series?.length || 0;
 
-        lista.appendChild(item);
-      });
+        item.textContent =
+          `${exercicio.nome} — ${quantidadeSeries} séries`;
+      }
+
+      lista.appendChild(item);
+    });
 
       const botao = document.createElement("button");
       botao.type = "button";
@@ -91,8 +93,24 @@ function abrirDetalhes(treino) {
     if (typeof exercicio === "string") {
       item.textContent = exercicio;
     } else {
-      item.textContent =
-        `${exercicio.nome} — ${exercicio.carga} kg — ${exercicio.repeticoes} repetições`;
+      const nome = document.createElement("strong");
+      nome.textContent = exercicio.nome;
+
+      item.appendChild(nome);
+
+      const listaSeries = document.createElement("ul");
+
+      exercicio.series?.forEach((serie, indice) => {
+        const linhaSerie = document.createElement("li");
+
+        linhaSerie.textContent =
+          `Série ${indice + 1} (${serie.tipo}) — ` +
+          `${serie.carga} kg — ${serie.repeticoes} repetições`;
+
+        listaSeries.appendChild(linhaSerie);
+      });
+
+      item.appendChild(listaSeries);
     }
 
     detalhesExercicios.appendChild(item);

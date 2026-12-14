@@ -146,6 +146,7 @@ body {
 }
 
 .grupo-muscular h2 {
+  color: var(--verde);
   font-size: 1.05rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
@@ -161,6 +162,22 @@ body {
 .lista-exercicios li {
   font-size: 0.88rem;
   color: var(--cinza-claro);
+}
+
+.lista-series {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.5rem;
+}
+
+.lista-series li {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.lista-exercicios span{
+  color: var(--texto-principal);
 }
 
 .lista-exercicios li strong {
