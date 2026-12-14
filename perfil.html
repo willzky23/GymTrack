@@ -23,11 +23,11 @@
           </svg>
         </div>
 
-        <h2 id="nome-perfil">André Luis Vasconcelos</h2>
-        <p class="email-perfil" id="email-perfil-display">andre@gmail.com</p>
+        <h2 id="nome-perfil">Carregando...</h2>
+        <p class="email-perfil" id="email-perfil-display">Carregando...</p>
 
         <div class="pilulas-status">
-          <span class="pilula-info" id="pilula-meta">Meta: 90 KG</span>
+          <span class="pilula-info" id="pilula-meta">Carregando...</span>
           <span class="pilula-info">Frequência: 5x/semana</span>
         </div>
 
@@ -37,7 +37,7 @@
 
           <dl class="lista-definicao-perfil">
             <dt>Peso atual:</dt>
-            <dd>77,4 KG</dd>
+            <dd id="peso-atual-perfil">Carregando...</dd>
             <dt>Foco principal:</dt>
             <dd id="texto-objetivo-atual">Hipertrofia</dd>
           </dl>
@@ -46,10 +46,6 @@
 
       <section class="bloco-formulario" aria-labelledby="titulo-form-perfil">
         <h2 id="titulo-form-perfil" class="subtitulo-secao">Editar dados e metas</h2>
-
-        <div id="banner-sucesso" class="banner-sucesso oculto" role="status">
-          Dados atualizados com sucesso!
-        </div>
 
         <form action="perfil.html" method="post" id="form-perfil" class="form-perfil" novalidate>
           <fieldset class="grupo-fieldset">
@@ -107,6 +103,10 @@
               </div>
             </div>
           </fieldset>
+
+          <div id="banner-sucesso" class="banner-sucesso oculto" role="status">
+          Dados atualizados com sucesso!
+          </div>
 
           <div class="acoes-formulario">
             <button type="submit" class="btn-salvar-perfil">Salvar alterações</button>

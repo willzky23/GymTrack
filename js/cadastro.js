@@ -4,9 +4,7 @@ import {
     createUserWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-import {
-    ref,
-    set
+import {ref, set
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
 const formulario = document.getElementById("form-cadastro");

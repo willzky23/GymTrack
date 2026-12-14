@@ -1,23 +1,16 @@
 import { auth, database } from "../firebase.js";
 
-import {
-    onAuthStateChanged,
-    updatePassword,
-    deleteUser,
-    signOut
+import {onAuthStateChanged, updatePassword, deleteUser, signOut
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-import {
-    ref,
-    get,
-    update,
-    remove
+import {ref, get, update, remove
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
 const formPerfil = document.getElementById("form-perfil");
 const btnLimparPerfil = document.getElementById("btn-limpar-perfil");
 const btnExcluirConta = document.getElementById("btn-excluir-conta");
 const btnSairConta = document.getElementById("btn-sair-conta");
+const pesoAtualPerfil = document.getElementById("peso-atual-perfil");
 
 let usuarioAtual = null;
 
@@ -41,6 +34,34 @@ onAuthStateChanged(auth, async (usuario) => {
             document.getElementById("pilula-meta").textContent = `Meta: ${metaPeso} KG`;
             document.getElementById("texto-nivel-atual").textContent = nivel;
             document.getElementById("texto-objetivo-atual").textContent = objetivo;
+            
+            const snapshotPesos = await get(
+                ref(database, `usuarios/${usuario.uid}/pesos`)
+            );
+
+            if (snapshotPesos.exists()) {
+                const registros = Object.entries(snapshotPesos.val())
+                    .map(([chave, valor]) => ({
+                        peso: Number(valor.peso),
+                        data: valor.data || chave
+                    }))
+                    .filter(registro =>
+                        Number.isFinite(registro.peso) &&
+                        !isNaN(Date.parse(registro.data))
+                    )
+                    .sort((a, b) => a.data.localeCompare(b.data));
+
+                if (registros.length > 0) {
+                    const pesoAtual = registros[registros.length - 1].peso;
+
+                    pesoAtualPerfil.textContent =
+                        `${pesoAtual.toFixed(1).replace(".", ",")} KG`;
+                } else {
+                    pesoAtualPerfil.textContent = "Não registrado";
+                }
+            } else {
+                pesoAtualPerfil.textContent = "Não registrado";
+            }
 
             document.getElementById("nome").value = nome;
             document.getElementById("email").value = email;
