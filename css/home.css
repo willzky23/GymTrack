@@ -433,6 +433,56 @@ body {
   box-shadow: var(--sombra-destaque);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela-historico {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.tabela-historico th {
+  color: var(--verde);
+  font-weight: 600;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1.5px solid var(--verde-secundario);
+  white-space: nowrap;
+}
+
+.tabela-historico td {
+  color: var(--texto-principal);
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--cinza-escuro);
+}
+
+.tabela-historico tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-historico tbody tr:hover {
+  background-color: rgba(31, 234, 51, 0.06);
+}
+
+.tabela-vazia {
+  text-align: center;
+  color: var(--cinza-claro);
+  padding: 1rem 0.5rem;
+}
+
+
 @media (min-width: 768px) {
   .bottom-footer {
     max-width: 680px;

@@ -11,6 +11,8 @@ const nomeTreino = document.getElementById("treino-hoje-nome");
 const pesoAtualTexto = document.getElementById("peso-atual-texto");
 const metaPesoTexto = document.getElementById("meta-peso-texto");
 const barraProgresso = document.getElementById("barra-progresso");
+const corpoTabelaHistorico = document.getElementById("corpo-tabela-historico");
+
 
 onAuthStateChanged(auth, async (usuario) => {
 
@@ -118,6 +120,50 @@ onAuthStateChanged(auth, async (usuario) => {
 
         } else {
             barraProgresso.style.width = "0%";
+        }
+
+                const caminhoHistorico = ref(
+            database,
+            `usuarios/${uid}/historico`
+        );
+
+        const resultadoHistorico = await get(caminhoHistorico);
+        corpoTabelaHistorico.innerHTML = "";
+
+        if (resultadoHistorico.exists()) {
+            const registrosHistorico = Object.values(resultadoHistorico.val());
+
+            registrosHistorico.sort((a, b) =>
+                Number(b.dataAlteracao || 0) - Number(a.dataAlteracao || 0)
+            );
+
+            registrosHistorico.slice(0, 4).forEach((item) => {
+                const tr = document.createElement("tr");
+
+                const tdTreino = document.createElement("td");
+                tdTreino.textContent = item.tituloTreino || "Treino";
+
+                const tdDia = document.createElement("td");
+                tdDia.textContent = item.diaSemana || "--";
+
+                const listaEx = item.exerciciosAtualizados || item.exerciciosAnteriores || [];
+                const tdExercicios = document.createElement("td");
+                tdExercicios.textContent = `${listaEx.length} exercício(s)`;
+
+                const tdData = document.createElement("td");
+                tdData.textContent = item.dataAlteracao
+                    ? new Date(Number(item.dataAlteracao)).toLocaleDateString("pt-BR")
+                    : "--/--/----";
+
+                tr.append(tdTreino, tdDia, tdExercicios, tdData);
+                corpoTabelaHistorico.appendChild(tr);
+            });
+        } else {
+            corpoTabelaHistorico.innerHTML = `
+                <tr>
+                    <td colspan="4" class="tabela-vazia">Nenhuma alteração registrada ainda.</td>
+                </tr>
+            `;
         }
 
     } catch (erro) {
