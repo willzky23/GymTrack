@@ -23,8 +23,6 @@ body {
     font-family: var(--fonte-principal);
 }
 
-/* NAVEGAÇÃO */
-
 .cabecalho {
     width: 100%;
     padding: 20px 5%;
@@ -50,8 +48,6 @@ body {
     color: var(--verde);
 }
 
-/* CONTEÚDO PRINCIPAL */
-
 .conteudo {
     min-height: calc(100vh - 65px);
     display: flex;
@@ -69,8 +65,6 @@ body {
     width: 100%;
 }
 
-/* TÍTULO */
-
 .form-container h1 {
     color: var(--verde);
     font-size: 2rem;
@@ -78,8 +72,6 @@ body {
     text-align: center;
     margin-bottom: 55px;
 }
-
-/* FORMULÁRIO */
 
 form {
     display: flex;
@@ -126,26 +118,19 @@ form {
     min-width: 0;
     height: 58px;
     padding: 0 18px;
-
     background-color: var(--cinza-escuro);
     color: var(--branco);
-
     border: 2px solid transparent;
     border-radius: 17px;
-
     font-family: var(--fonte-principal);
     font-size: 0.9rem;
-
     outline: none;
-
     transition: border 0.2s ease, background-color 0.2s ease;
 }
 
 .form-group input::placeholder {
     color: var(--cinza-claro);
 }
-
-/* FOCO E VALIDAÇÃO */
 
 .form-group input:focus,
 .form-group select:focus {
@@ -169,8 +154,6 @@ form {
     margin-top: 2px;
 }
 
-/* LINHA DOS EXERCÍCIOS */
-
 .exercicio-row {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
@@ -182,27 +165,19 @@ form {
     gap: 14px;
 }
 
-/* BOTÃO ADICIONAR */
-
 .botao-adicionar {
     width: 30px;
     height: 30px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     border: none;
     border-radius: 50%;
-
     background-color: var(--verde);
     color: var(--preto);
-
     font-size: 1.5rem;
     font-weight: 600;
-
     cursor: pointer;
-
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -214,8 +189,6 @@ form {
     outline: 2px solid var(--branco);
     outline-offset: 3px;
 }
-
-/* BOTÕES DO FORMULÁRIO */
 
 .botoes-formulario {
     display: flex;
@@ -229,19 +202,14 @@ form {
 .botao-continuar {
     width: 65%;
     min-height: 58px;
-
     background-color: var(--verde);
     color: var(--preto);
-
     border: none;
     border-radius: 30px;
-
     font-family: var(--fonte-principal);
     font-size: 1rem;
     font-weight: 700;
-
     cursor: pointer;
-
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -252,18 +220,13 @@ form {
 
 .botao-limpar {
     padding: 12px 20px;
-
     background-color: transparent;
     color: var(--branco);
-
     border: 1px solid var(--cinza-claro);
     border-radius: 25px;
-
     font-family: var(--fonte-principal);
     font-size: 0.85rem;
-
     cursor: pointer;
-
     transition: background-color 0.2s ease;
 }
 
@@ -277,8 +240,6 @@ form {
     outline-offset: 3px;
 }
 
-/* MENSAGENS */
-
 #mensagem {
     color: var(--vermelho);
     font-size: 0.85rem;
@@ -289,8 +250,6 @@ form {
     font-size: 0.85rem;
     text-align: center;
 }
-
-/* TABLETS E CELULARES */
 
 @media (max-width: 768px) {
 
@@ -332,8 +291,6 @@ form {
         width: 70%;
     }
 }
-
-/* CELULARES PEQUENOS */
 
 @media (max-width: 380px) {
 

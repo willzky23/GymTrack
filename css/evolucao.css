@@ -308,11 +308,7 @@ body {
     transform: translateX(-50%);
     width: 100%;
     max-width: 440px;
-    background: linear-gradient(
-        to top,
-        var(--fundo-principal) 75%,
-        rgba(4, 4, 4, 0)
-    );
+    background: linear-gradient(to top, var(--fundo-principal) 75%, rgba(4, 4, 4, 0));
     padding: 0.85rem 1.25rem 1.15rem;
     z-index: 15;
 }
@@ -346,6 +342,15 @@ body {
     background: var(--verde);
     color: var(--texto-nav);
     box-shadow: var(--sombra-destaque);
+}
+
+.historico-treino-item{
+    margin-bottom: 30px;
+}
+
+.historico-treino-item h4{
+    color: var(--verde);
+    margin-top: 10px;
 }
 
 .historico-treino-item ul {
