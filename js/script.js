@@ -1,4 +1,4 @@
-    var btnTema = document.getElementById("btnTema");   
+var btnTema = document.getElementById("btnTema");   
 
     btnTema.addEventListener("click", function () {
     document.body.classList.toggle("escuro");

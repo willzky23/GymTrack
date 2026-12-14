@@ -1,10 +1,6 @@
 import { database, auth } from "../firebase.js";
 
-import {
-  ref,
-  push,
-  set,
-  serverTimestamp
+import {ref, push, set, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
 import {

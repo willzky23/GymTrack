@@ -22,14 +22,14 @@
         </div>
 
         <div class="profile-menu-wrapper">
-            <button type="button" id="btn-perfil" class="profile-btn"
-                aria-label="Abrir menu do perfil"
-                aria-expanded="false">
+            <a href="perfil.html">
+            <button type="button" id="btn-perfil" class="profile-btn">
                 <svg width="28" height="28" viewBox="0 0 24 24"
                     fill="currentColor" aria-hidden="true">
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                 </svg>
             </button>
+            </a>
 
             <ul id="dropdown-perfil" class="profile-dropdown" hidden>
                 <li><a href="perfil.html">Configurações da conta</a></li>
@@ -106,16 +106,7 @@
                     <div class="form-group">
                         <label for="input-novo-peso">Peso atual (KG)</label>
 
-                        <input
-                            type="number"
-                            id="input-novo-peso"
-                            name="peso"
-                            step="0.1"
-                            min="20"
-                            max="350"
-                            placeholder="Ex: 81.2"
-                            required
-                        >
+                        <input type="number" id="input-novo-peso" name="peso" step="0.1"min="20" max="350" placeholder="Ex: 81.2" required>
 
                         <span class="error-msg" id="erro-peso"></span>
                     </div>
@@ -150,7 +141,7 @@
             <ul class="nav-list">
 
                 <li>
-                    <a href="index.html" class="nav-item" aria-label="Início">
+                    <a href="home.html" class="nav-item" aria-label="Início">
                         <svg width="24" height="24" viewBox="0 0 24 24"
                             fill="currentColor">
                             <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>

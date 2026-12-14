@@ -1,16 +1,12 @@
 import { database, auth } from "../firebase.js";
 
-import {
-    ref,
-    set,
-    onValue
+import {ref, set, onValue
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
 import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-// Elementos HTML
 const formPeso = document.getElementById("form-novo-peso");
 const inputPeso = document.getElementById("input-novo-peso");
 const erroPeso = document.getElementById("erro-peso");
@@ -27,7 +23,6 @@ const graficoVazio = document.getElementById("grafico-vazio");
 
 const botoesPeriodo = document.querySelectorAll(".periodo-btn");
 
-// Variáveis
 const META_PESO = 90;
 
 let usuarioAtual = null;
@@ -35,10 +30,8 @@ let registrosPeso = [];
 let graficoPeso = null;
 let periodoSelecionado = 7;
 
-// Data local, evitando problemas de fuso horário
 function obterDataAtual() {
     const hoje = new Date();
-
     const ano = hoje.getFullYear();
     const mes = String(hoje.getMonth() + 1).padStart(2, "0");
     const dia = String(hoje.getDate()).padStart(2, "0");
@@ -46,24 +39,19 @@ function obterDataAtual() {
     return `${ano}-${mes}-${dia}`;
 }
 
-// Formatar data para exibição
 function formatarData(data) {
     const [ano, mes, dia] = data.split("-");
-
     return `${dia}/${mes}/${ano}`;
 }
 
-// Formatar peso
 function formatarPeso(peso) {
     return peso.toFixed(1).replace(".", ",");
 }
 
-// Ordenar registros cronologicamente
 function ordenarRegistros(registros) {
     return registros.sort((a, b) => a.data.localeCompare(b.data));
 }
 
-// Carregar registros do Firebase
 function carregarPesos(usuario) {
     const caminho = ref(
         database,
@@ -99,7 +87,6 @@ function carregarPesos(usuario) {
     });
 }
 
-// Atualizar informações da tela
 function atualizarTela() {
 
     if (registrosPeso.length === 0) {
@@ -145,7 +132,6 @@ function atualizarTela() {
     atualizarGrafico();
 }
 
-// Mostrar histórico
 function atualizarHistorico() {
 
     const registrosInvertidos = [...registrosPeso].reverse();
@@ -172,7 +158,6 @@ function atualizarHistorico() {
     });
 }
 
-// Criar ou atualizar gráfico
 function atualizarGrafico() {
 
     const hoje = new Date();
@@ -309,7 +294,6 @@ function atualizarGrafico() {
     }
 }
 
-// Registrar peso no Firebase
 formPeso.addEventListener("submit", async (evento) => {
 
     evento.preventDefault();
@@ -371,7 +355,6 @@ formPeso.addEventListener("submit", async (evento) => {
     }
 });
 
-// Filtros do gráfico
 botoesPeriodo.forEach(botao => {
 
     botao.addEventListener("click", () => {
@@ -391,19 +374,6 @@ botoesPeriodo.forEach(botao => {
     });
 });
 
-// Menu do perfil
-const btnPerfil = document.getElementById("btn-perfil");
-const dropdownPerfil = document.getElementById("dropdown-perfil");
-
-btnPerfil.addEventListener("click", () => {
-
-    const aberto = !dropdownPerfil.hidden;
-
-    dropdownPerfil.hidden = aberto;
-
-    btnPerfil.setAttribute("aria-expanded", String(!aberto));
-});
-
 document.addEventListener("click", (evento) => {
 
     if (
@@ -415,7 +385,6 @@ document.addEventListener("click", (evento) => {
     }
 });
 
-// Verificar autenticação
 onAuthStateChanged(auth, (usuario) => {
 
     if (!usuario) {

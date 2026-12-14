@@ -93,11 +93,6 @@ body {
   transition: transform var(--transicao), background-color var(--transicao);
 }
 
-.profile-btn:hover, .profile-btn:focus-visible {
-  transform: scale(1.05);
-  outline: 2px solid var(--verde);
-}
-
 .profile-dropdown {
   position: absolute;
   right: 0;

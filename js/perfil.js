@@ -1,17 +1,9 @@
 import { auth, database } from "../firebase.js";
 
-import {
-    onAuthStateChanged,
-    updatePassword,
-    deleteUser,
-    signOut
+import {onAuthStateChanged, updatePassword, deleteUser, signOut
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-import {
-    ref,
-    get,
-    update,
-    remove
+import {ref, get, update, remove
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
 const formPerfil = document.getElementById("form-perfil");

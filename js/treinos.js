@@ -1,9 +1,6 @@
-
 import { database, auth } from "../firebase.js";
 
-import {
-  ref,
-  get
+import {ref, get
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
 import {
